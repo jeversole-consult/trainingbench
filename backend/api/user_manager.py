@@ -21,6 +21,15 @@ DEFAULT_ADMIN_PASSWORD = os.getenv("DEFAULT_ADMIN_PASSWORD", "changeme")
 # ships with someone else's address. Set DEFAULT_ADMIN_EMAIL in your
 # .env to your own administrative address for this install.
 DEFAULT_ADMIN_EMAIL = os.getenv("DEFAULT_ADMIN_EMAIL", "admin@localhost")
+
+# TB-US-104: default chat user seeded on first run alongside admin.
+# "tbench" is a short brand-aligned name — see TB-US-104 for rationale.
+# The chat user always ships with must_change_password=1 regardless of
+# whether the password came from env or the "changeme" fallback — the
+# person using chat is not necessarily the install operator.
+DEFAULT_CHAT_USERNAME = os.getenv("DEFAULT_CHAT_USERNAME", "tbench")
+DEFAULT_CHAT_PASSWORD = os.getenv("DEFAULT_CHAT_PASSWORD", "changeme")
+DEFAULT_CHAT_EMAIL = os.getenv("DEFAULT_CHAT_EMAIL", "chat@localhost")
 # Password hash salt. WARNING: this is a global salt — every password
 # in the DB is hashed with the same value. A leaked salt + DB lets an
 # attacker build a single rainbow table. Phase-6 follow-up is to move
@@ -187,6 +196,33 @@ class UserManager:
                 else:
                     print(f"Default super user created: {DEFAULT_ADMIN_USERNAME} / {generated_password}")
                     print("IMPORTANT: Change this password immediately!")
+
+            # TB-US-104: seed a default chat user if none exist.
+            # Independent from admin seeding so upgrades without a chat
+            # user also pick one up. Opt-out via TB_SKIP_CHAT_SEED=1.
+            # Operator deletions respected: if any chat-role user already
+            # exists (including legacy "chat_user"), skip.
+            if os.getenv("TB_SKIP_CHAT_SEED") != "1":
+                cursor.execute("SELECT COUNT(*) FROM users WHERE user_type = 'chat'")
+                if cursor.fetchone()[0] == 0:
+                    chat_password = os.getenv("DEFAULT_CHAT_PASSWORD") or DEFAULT_CHAT_PASSWORD
+                    # The chat user always ships must_change_password=1
+                    # per TB-US-104 design — the chat user may be shared
+                    # or different from the install operator, so forcing
+                    # a password change on first login is the right
+                    # default regardless of env override.
+                    print("Creating default chat user...")
+                    self.create_user(
+                        username=DEFAULT_CHAT_USERNAME,
+                        password=chat_password,
+                        user_type="chat",
+                        email=DEFAULT_CHAT_EMAIL,
+                        must_change_password=1,
+                    )
+                    print(
+                        f"Default chat user created: {DEFAULT_CHAT_USERNAME} / {chat_password}"
+                    )
+                    print("IMPORTANT: Change this password on first login.")
 
     def _hash_password(self, password: str) -> str:
         """

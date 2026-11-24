@@ -60,6 +60,17 @@ flow, and troubleshooting: **[INSTALL.md](INSTALL.md)**.
 **Hardware:** one NVIDIA GPU with ≥16 GB VRAM (RTX 3090 verified).
 CPU-only installs (Track B) work for everything except adapter training.
 
+**First-run creates two users:**
+
+- `admin` — role `super`, password auto-generated (24-char random).
+  Credentials are printed to stdout and written to
+  `logs/first-run-admin.txt` (chmod 600). Change on first login.
+- `tbench` — role `chat`, password `changeme`. Change on first login.
+
+The `admin` account configures TB; the `tbench` account is where
+chat happens. Both are created automatically — no manual
+user-creation step needed before trying the shipped demo agent.
+
 ## Documentation
 
 - **[INSTALL.md](INSTALL.md)** — install walkthrough
