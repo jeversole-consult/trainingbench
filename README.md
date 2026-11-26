@@ -75,6 +75,7 @@ user-creation step needed before trying the shipped demo agent.
 
 - **[INSTALL.md](INSTALL.md)** — install walkthrough
 - **[`docs/user-model.md`](docs/user-model.md)** — accounts, roles, first-run credentials
+- **[ATTRIBUTIONS.md](ATTRIBUTIONS.md)** — third-party dataset references (GSM8K)
 - **[`docs/design/`](docs/design/)** — architecture + Sweet Spot + agent model
 - **[BACKLOG.md](BACKLOG.md)** — in-flight stories + what's shipped
 - **[`docs/user-stories/`](docs/user-stories/)** — every story that

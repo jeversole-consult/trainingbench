@@ -4,6 +4,13 @@ logs/first-run-admin.txt
 # TB-US-050: auto-generated SECRET_KEY + PASSWORD_SALT
 backend/db/.secrets
 
+# TB-US-105: operator-generated GSM8K derivatives. Produced locally
+# via scripts/download_gsm8k.py + scripts/prep_math_example_jsonl.py
+# (and the v2/v5/v6/v7/v8/holdout variants). Not shipped — see
+# ATTRIBUTIONS.md for the reasoning.
+training-sets/math-example-*.jsonl
+backend/harnesses/data/math_eval_*.jsonl
+
 # Python
 venv/
 __pycache__/

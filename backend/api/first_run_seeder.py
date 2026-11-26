@@ -87,8 +87,19 @@ def seed_math_example() -> Dict[str, object]:
         }
 
     # Minimum artifacts to seed: training set JSONL + RAG seed dir +
-    # system prompt. Fail soft if any is missing — the operator may be
-    # on an install that doesn't ship these.
+    # system prompt. Fail soft if any is missing.
+    #
+    # TB-US-105: the GSM8K-derived JSONL files (TRAINING_SET_PATH and
+    # EVAL_DATASET_PATH) are NOT shipped with TB. Operators who want
+    # the math-example demo generate them locally by running:
+    #
+    #   python scripts/download_gsm8k.py
+    #   python scripts/prep_math_example_jsonl.py
+    #
+    # Fresh clones that haven't run those scripts will see the seeder
+    # skip. The RAG-seed system prompt ships with TB directly so a
+    # missing SYSTEM_PROMPT_PATH is a real anomaly, not a config
+    # choice.
     missing: list = []
     if not TRAINING_SET_PATH.exists():
         missing.append(str(TRAINING_SET_PATH))
@@ -97,7 +108,21 @@ def seed_math_example() -> Dict[str, object]:
     if not SYSTEM_PROMPT_PATH.exists():
         missing.append(str(SYSTEM_PROMPT_PATH))
     if missing:
-        return {"seeded": False, "reason": f"missing artifacts: {missing}"}
+        reason = f"math-example seed skipped — missing artifacts: {missing}"
+        # Distinguish the "you haven't generated the GSM8K files yet"
+        # case from the "something is genuinely broken" case so a new
+        # operator knows what to do.
+        tsp_or_edp_missing = (
+            str(TRAINING_SET_PATH) in missing or str(EVAL_DATASET_PATH) in missing
+        )
+        if tsp_or_edp_missing:
+            reason += (
+                " | HINT: GSM8K derivatives aren't shipped with TB. "
+                "Run `python scripts/download_gsm8k.py && "
+                "python scripts/prep_math_example_jsonl.py` to generate "
+                "them locally, then restart TB. See ATTRIBUTIONS.md."
+            )
+        return {"seeded": False, "reason": reason}
 
     try:
         return _do_seed(agents)
