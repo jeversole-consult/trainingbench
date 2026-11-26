@@ -301,10 +301,10 @@ v0.1.0-rc1:
 **Phase A (audit)**:
 - `git status` showed 23 modified + 60+ untracked files
 - Operator PII found in 14 docs — redacted
-  (`admin_41727` → `admin`, personal email → placeholder)
+  (install-specific username → `admin`, personal email → placeholder)
 - Stray `openclaw/` + `docs/sync/` dirs identified; removed
 - Branch renamed `master` → `main`
-- GitHub repo `jeversole-consult/trainingbench` created
+- Pre-launch GitHub repo created under a testing-ground org
 - SSH key setup + routed via `~/.ssh/config`
 - Remote `origin` added via SSH
 

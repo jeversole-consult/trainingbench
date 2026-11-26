@@ -33,7 +33,7 @@ have been.
 
 ## The nine trials and the apparent win
 
-Over three weeks of trials ([`sweet-spot-search-log.md`](https://github.com/jeversole-consult/trainingbench/blob/main/docs/math-example/sweet-spot-search-log.md)),
+Over three weeks of trials ([`sweet-spot-search-log.md`](../../docs/math-example/sweet-spot-search-log.md)),
 we iterated through:
 
 - **Trials #1-#3**: baseline-variant experiments on the Llama 3.1
@@ -206,16 +206,16 @@ pipeline, the experiments, the version-tracked adapters, the
 search log. If you want to reproduce (or spot a mistake we
 made):
 
-- **Repo**: [github.com/jeversole-consult/trainingbench](https://github.com/jeversole-consult/trainingbench)
+- **Repo**: this repository
 - **Harness**: `backend/harnesses/math_qa_v1.py`
 - **Runner**: `backend/api/harness_runner.py` (includes the Phase 1
   chat-template fix from commit `b34df33`)
 - **Training script**: `training/math/train.py`
-- **Search log**: [`docs/math-example/sweet-spot-search-log.md`](https://github.com/jeversole-consult/trainingbench/blob/main/docs/math-example/sweet-spot-search-log.md)
-- **Methodology**: [`docs/math-example/methodology.md`](https://github.com/jeversole-consult/trainingbench/blob/main/docs/math-example/methodology.md)
-- **The reframe story**: [TB-US-093](https://github.com/jeversole-consult/trainingbench/blob/main/docs/user-stories/tb-us-093.md)
-- **The fairness story**: [TB-US-092](https://github.com/jeversole-consult/trainingbench/blob/main/docs/user-stories/tb-us-092.md)
-- **Original closing memory** (now historical): [TB-US-085](https://github.com/jeversole-consult/trainingbench/blob/main/docs/user-stories/tb-us-085.md)
+- **Search log**: [`docs/math-example/sweet-spot-search-log.md`](../../docs/math-example/sweet-spot-search-log.md)
+- **Methodology**: [`docs/math-example/methodology.md`](../../docs/math-example/methodology.md)
+- **The reframe story**: [TB-US-093](../../docs/user-stories/tb-us-093.md)
+- **The fairness story**: [TB-US-092](../../docs/user-stories/tb-us-092.md)
+- **Original closing memory** (now historical): [TB-US-085](../../docs/user-stories/tb-us-085.md)
 
 If you find something we missed — a different bug, a missed
 check, a stronger reframe — open an issue. The arc is the

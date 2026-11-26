@@ -51,7 +51,7 @@
 
 **What an agent IS:**
 
-- A named identity (`math`, `stalite-concrete`, `cuad`,
+- A named identity (`math`, `legal-qa`, `cuad`,
   `support-copilot`)
 - A boundary of inventory (its RAG, its training sets,
   its adapters, its prompts, its harnesses, its routes)
@@ -105,7 +105,7 @@ scopes and distinct management surfaces:
 │      ├─ Chat / Search / Compare / PowerSearch│
 │      ├─ Query log                            │
 │      └─ Training runs                        │
-│    🤖 Agent: stalite  (own set of all above) │
+│    🤖 Agent: legal-qa (own set of all above) │
 │    🤖 Agent: cuad     (own set of all above) │
 │    ...                                       │
 └─────────────────────────────────────────────┘
@@ -379,7 +379,7 @@ owned).
 
 ```sql
 CREATE TABLE agents (
-    name TEXT PRIMARY KEY,                -- 'math', 'stalite-concrete', 'cuad'
+    name TEXT PRIMARY KEY,                -- 'math', 'legal-qa', 'cuad'
     description TEXT,
     status TEXT CHECK (status IN ('active', 'retired')),
     current_snapshot_id INTEGER,          -- FK → snapshots; NULL if no Sweet Spot yet
@@ -391,7 +391,7 @@ CREATE TABLE agents (
 
 **Naming constraints:** `[a-z][a-z0-9_-]*` — lowercase +
 digits + dash/underscore. No spaces; dash-separated for
-multi-word (`stalite-concrete`). Enforced at the
+multi-word (`legal-qa`). Enforced at the
 `POST /agents` endpoint.
 
 ---

@@ -12,8 +12,8 @@ harness. All pre-wired. Running the three experiments shows what the
 TB staged-progression workflow does and how each component is pinned
 and measured.
 
-> **Methodology correction applied 2026-11-07** ([TB-US-092](https://github.com/jeversole-consult/trainingbench/blob/main/docs/user-stories/tb-us-092.md),
-> [TB-US-093](https://github.com/jeversole-consult/trainingbench/blob/main/docs/user-stories/tb-us-093.md)).
+> **Methodology correction applied 2026-11-07** ([TB-US-092](../../docs/user-stories/tb-us-092.md),
+> [TB-US-093](../../docs/user-stories/tb-us-093.md)).
 > Nine PEFT trials run through 2026-11-06 reported adapter gains of
 > up to +17pt vs. bare Llama 3.1 8B Instruct. Those measurements
 > used a harness that built inference prompts via raw-string
@@ -93,7 +93,7 @@ format mismatch first.
 ### 2. Multi-seed discipline alone doesn't catch format artifacts
 
 We established a 6pt noise envelope at n=200 via multi-seed replication
-([TB-US-081](https://github.com/jeversole-consult/trainingbench/blob/main/docs/user-stories/tb-us-081.md)).
+([TB-US-081](../../docs/user-stories/tb-us-081.md)).
 The adapter's +17pt gain was outside that envelope. Multi-seed told
 us the comparison was statistically clean — but the signal it was
 measuring was an artifact, not a capability. Multi-seed is necessary
@@ -141,7 +141,7 @@ here as the arc record. Direct comparisons between trials are
 internally consistent (same harness bug applied to all), but the
 absolute numbers overstate everything by the format-decoding margin.
 See the Trial #10 entry in
-[`sweet-spot-search-log.md`](https://github.com/jeversole-consult/trainingbench/blob/main/docs/math-example/sweet-spot-search-log.md)
+[`sweet-spot-search-log.md`](../../docs/math-example/sweet-spot-search-log.md)
 for the corrected numbers against the fixed harness.
 
 - Trial #4: first attempt at an Instruct-base adapter regressed
@@ -175,8 +175,8 @@ for the corrected numbers against the fixed harness.
 Deep dives (preserved with mismatched-harness measurements; refer
 to Trial #10 for corrected comparisons):
 
-- [Trial #8 mlp-expansion-results.md](https://github.com/jeversole-consult/trainingbench/blob/main/docs/math-example/mlp-expansion-results.md)
-- [Trial #9 rank-sweep-results.md](https://github.com/jeversole-consult/trainingbench/blob/main/docs/math-example/rank-sweep-results.md)
+- [Trial #8 mlp-expansion-results.md](../../docs/math-example/mlp-expansion-results.md)
+- [Trial #9 rank-sweep-results.md](../../docs/math-example/rank-sweep-results.md)
 
 ## Reproduce the current demo
 
@@ -200,7 +200,7 @@ model = AutoModelForCausalLM.from_pretrained(
 ## Historical: Targeted retraining on the base variant (2026-10-31)
 
 To prove the workflow does more than "ships at zero",
-[TB-US-075](https://github.com/jeversole-consult/trainingbench/blob/main/docs/user-stories/tb-us-075.md)
+[TB-US-075](../../docs/user-stories/tb-us-075.md)
 applied the classical **train / validate / holdout** methodology to
 targeted retraining:
 
@@ -276,14 +276,14 @@ training is not always better on small datasets.
 The whole trial-and-error journey — three trials across two
 stories, with hypotheses, findings, decisions, and next-step
 candidates — is logged chronologically in
-[`docs/math-example/sweet-spot-search-log.md`](https://github.com/jeversole-consult/trainingbench/blob/main/docs/math-example/sweet-spot-search-log.md).
+[`docs/math-example/sweet-spot-search-log.md`](../../docs/math-example/sweet-spot-search-log.md).
 That log IS the methodology's roadmap artifact.
 
 Deep dives:
 
-- [Trial #1 (adapter v3 initial measurement)](https://github.com/jeversole-consult/trainingbench/blob/main/docs/math-example/measured-improvement.md)
-- [Trial #2 (harness tolerance patch; the real-numbers win)](https://github.com/jeversole-consult/trainingbench/blob/main/docs/math-example/harness-tolerance-results.md)
-- [Trial #3 (adapter v4 retrain; overfitting lesson)](https://github.com/jeversole-consult/trainingbench/blob/main/docs/math-example/format-retrain-results.md)
+- [Trial #1 (adapter v3 initial measurement)](../../docs/math-example/measured-improvement.md)
+- [Trial #2 (harness tolerance patch; the real-numbers win)](../../docs/math-example/harness-tolerance-results.md)
+- [Trial #3 (adapter v4 retrain; overfitting lesson)](../../docs/math-example/format-retrain-results.md)
 
 **What the shipped example proves:**
 - Training launches, backgrounds, auto-registers an adapter ✅

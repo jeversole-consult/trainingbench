@@ -8,12 +8,12 @@ deliberately held pending this audit)
 ## tl;dr
 
 TB is substantially richer than the math-example research arc
-has made visible. The backend carries forward most capabilities
-inherited from the stalite fork, and the UI-overhaul (TB-US-018 +
-TB-US-042) left some of those features without UI entry points
-even though the backend still works. There is exactly one clear
-feature gap (prompt classification) that is net-new work, not
-resurface.
+has made visible. The backend carries forward capabilities
+developed over the lifetime of the project, and the UI-overhaul
+(TB-US-018 + TB-US-042) left some of those features without UI
+entry points even though the backend still works. There is
+exactly one clear feature gap (prompt classification) that is
+net-new work, not resurface.
 
 **The three Tier-1 UI resurface items** (unblock an honest US-005
 pitch) are:
@@ -111,7 +111,7 @@ single endpoint or module). The audit reconciles three sources:
 |---|---|---|---|---|---|
 | **Spreadsheet calculator** (xlsx formulas invoked transparently during `/query` when the RAGSystem's `calculator` hook fires) | `backend/api/spreadsheet_calculator.py` (openpyxl + pandas; formula invocation for structured spreadsheets) | **None user-facing** — wired silently into Chat; no "upload spreadsheet and ask it questions" flow surfaces this | **Partial / Dormant** | Pitch-adjacent | **Minor** (UI entry: tell operators the feature exists) |
 | **Prompt classification** (four-category classifier: qualitative/quantitative/lookup/mixed) | **None** (zero grep matches; TB-US-023 Proposed) | None | **Missing** | Post-launch (TB-US-023 arc, including TB-US-022-030) | **Major** (net-new backend + UI; multi-story arc) |
-| **Spreadsheet formula EXTRACTION** (parse an xlsx, auto-discover what formulas it contains) | Indeterminate — operator mentioned this was done in stalite, but TB's `document_processor.py` reads xlsx into pandas DataFrames, which is not the same as formula extraction | None | **Missing or dormant — needs code inspection** | Post-launch | **Moderate-to-major** |
+| **Spreadsheet formula EXTRACTION** (parse an xlsx, auto-discover what formulas it contains) | Indeterminate — TB's `document_processor.py` reads xlsx into pandas DataFrames, which is not the same as formula extraction | None | **Missing or dormant — needs code inspection** | Post-launch | **Moderate-to-major** |
 
 ### Infrastructure / admin surface
 
@@ -142,7 +142,7 @@ single endpoint or module). The audit reconciles three sources:
 
 ### Tier 3 — backlog / scoped out
 
-- **Spreadsheet formula extraction** (narrow use case; operator should confirm whether stalite's extraction is really needed in TB)
+- **Spreadsheet formula extraction** (narrow use case; operator should confirm whether this capability is really needed)
 - **Advanced query routes UI** (works via API today; UI could wait)
 
 ## 4. Backend gaps that are net-new work (not resurface)
@@ -151,11 +151,11 @@ Only one confirmed:
 
 - **Prompt classification** (zero grep matches across backend/ and static/)
 
-Everything else the operator listed as a stalite capability (RAG, multi-LLM, multi-DB, external-LLM API plugins, document processing, spreadsheet calculator) is already present in TB's backend — it's a UI-exposure question, not a port question.
+Everything else that was initially flagged as a potential gap (RAG, multi-LLM, multi-DB, external-LLM API plugins, document processing, spreadsheet calculator) is already present in TB's backend — it's a UI-exposure question, not a backend gap.
 
 ## 5. Open design questions
 
-1. **Spreadsheet formula EXTRACTION** — does stalite's version parse an arbitrary xlsx and auto-discover formulas, or is it closer to TB's current invocation pattern? **Operator decision needed** before allocating effort.
+1. **Spreadsheet formula EXTRACTION** — scope is undefined: parse an arbitrary xlsx and auto-discover formulas, or something closer to TB's current invocation pattern? **Operator decision needed** before allocating effort.
 2. **Version-lifecycle UI shape** — should release/promote live on each component's individual page/modal, or in a unified "promotion workflow" view that shows all five component types at once? Either direction is defensible; this is a UX call.
 3. **Experiments UI scope** — TB-US-070 Proposed draft is from Oct 2026. Does it match the methodology we developed during TB-US-075-082 (cohorts, multi-seed, noise-envelope awareness), or does it need re-scoping with TB-US-084's methodology-UI findings? Overlap is significant; the two stories should cross-reference before either fires.
 4. **PowerSearch feature pitch** — does the US-005 launch pitch lead with PowerSearch (multi-LLM comparison) or with the trained-adapter story? Different audience framing; probably both, but ordering matters.
@@ -165,7 +165,7 @@ Everything else the operator listed as a stalite capability (RAG, multi-LLM, mul
 
 - Individual code review of each module (surface presence + purpose only).
 - Pixel work or mockups — audit identifies what to resurface; implementation stories handle how.
-- Stalite-specific implementation details (operator confirmed stalite is proprietary reference, not a copy target).
+- Downstream-fork-specific implementation details (TB is the mainline; customer forks are not copy targets).
 - Front-end tooling / build-system changes.
 
 ## 7. Correction to a prior claim in TB-US-083

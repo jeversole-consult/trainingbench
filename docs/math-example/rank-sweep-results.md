@@ -267,7 +267,7 @@ registry as historical.
 - External-data augmentation (MATH, MGSM, synthetic)
 - 70B model swap (hardware cost)
 
-**Future direction** (stalite side, not TB):
+**Future direction** (downstream forks, not TB mainline):
 - Small-dataset PEFT research (operator's genuine interest)
 - Deployment pathway (open question)
 - Proprietary-data vs. open-source separation (structural)

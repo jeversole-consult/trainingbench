@@ -1081,7 +1081,7 @@ the first time in the series.
 math-example has served its purpose as PEFT demonstration;
 further trials (rank 64, full fine-tune, external data, best-of-N,
 70B model) are out of scope given cost + TB strategy. Research
-continues on stalite's side with different priorities
+continues on downstream forks with different priorities
 (small-dataset PEFT, deployment, proprietary separation).
 
 ### Rationale (threats-to-validity post-review)

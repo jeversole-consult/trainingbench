@@ -103,7 +103,7 @@ users would benefit from can flow up to mainline**.
 # Fork via GitHub UI first, then:
 git clone https://github.com/YOUR-ORG/trainingbench.git your-trainingbench
 cd your-trainingbench
-git remote add upstream https://github.com/jeversole-consult/trainingbench.git
+git remote add upstream https://github.com/<trainingbench-org>/trainingbench.git
 # Follow README.md install instructions to get TB running locally
 ```
 
