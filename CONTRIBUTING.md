@@ -85,5 +85,6 @@ decision, follow the launch coordinator story at
 - `backend/db/.secrets` and `logs/first-run-admin.txt` are deliberately
   gitignored. Never commit them.
 - Backups: a periodic snapshot via `tar --exclude='.cache' --exclude='*/venv'`
-  of `/home/jeversole/` + a sidecar of `/etc/{default,systemd,cloudflared,ssh}`
-  is the current cold-restore story.
+  of your TrainingBench install home + a sidecar of
+  `/etc/{default,systemd,cloudflared,ssh}` is the current
+  cold-restore story.

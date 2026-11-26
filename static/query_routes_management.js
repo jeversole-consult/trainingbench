@@ -1,10 +1,8 @@
 // TB-US-095: Query-routes management modal.
-// Reverse-port of stalite3's SL-US-010 "configurable query-routing
-// for category-biased retrieval" UI. TB has had the backend
-// (TB-US-040 cache + _maybe_augment_query, TB-US-033 GET/PUT
-// /settings/query-routes) since Oct 2026 but never built the UI
-// surface. Stalite built it in June 2026; we're porting the UI
-// pattern verbatim, adapted to TB's drawer-admin-dropdown.
+// Configurable query-routing for category-biased retrieval. TB has
+// had the backend (TB-US-040 cache + _maybe_augment_query, TB-US-033
+// GET/PUT /settings/query-routes) since Oct 2026; this is the UI
+// surface on top of it.
 //
 // Opens from drawer footer → Admin dropdown → "Query Routes".
 // Super-only; drawer only shows the admin group to super users.

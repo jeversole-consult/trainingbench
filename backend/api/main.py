@@ -111,12 +111,12 @@ LLM_PROVIDER = os.getenv("LLM_PROVIDER", "peft").lower()
 # OLLAMA_MODEL env for ollama). Set this to override per-deployment.
 LLM_MODEL = os.getenv("LLM_MODEL") or None
 
-# TB-US-035: Active PEFT adapter reporter (direct port from stalite3).
-# These module-level globals back the GET /active-adapter endpoint. TB
-# does not hardcode a default adapter the way stalite3 does; operators
-# set TB_ACTIVE_ADAPTER in /etc/default/trainingbench if an active-
-# adapter concept is wanted for their deployment. If unset, the
-# endpoint returns {"adapter": null, "adapter_path": null}.
+# TB-US-035: Active PEFT adapter reporter.
+# These module-level globals back the GET /active-adapter endpoint.
+# TB does not hardcode a default adapter; operators set
+# TB_ACTIVE_ADAPTER in /etc/default/trainingbench if an active-adapter
+# concept is wanted for their deployment. If unset, the endpoint
+# returns {"adapter": null, "adapter_path": null}.
 ACTIVE_ADAPTER = os.getenv("TB_ACTIVE_ADAPTER") or None
 ACTIVE_ADAPTER_PATH = (
     f"training/adapters/{ACTIVE_ADAPTER}" if ACTIVE_ADAPTER else None
@@ -184,9 +184,9 @@ active_db_path = db_manager.get_database_path()
 # TB-US-037: Optional spreadsheet calculator wired as the RAGSystem's
 # `calculator` hook. If TB_SPREADSHEET_PATH env var is set and loads
 # successfully, calculation questions get a deterministic answer from
-# the spreadsheet (STEP 1) before falling through to RAG (STEP 2),
-# matching stalite3's integration pattern. Fail-soft: load errors
-# degrade to RAG-only mode without crashing the service.
+# the spreadsheet (STEP 1) before falling through to RAG (STEP 2).
+# Fail-soft: load errors degrade to RAG-only mode without crashing
+# the service.
 TB_SPREADSHEET_PATH = os.getenv("TB_SPREADSHEET_PATH") or None
 spreadsheet_calculator = None
 if TB_SPREADSHEET_PATH:
@@ -214,9 +214,9 @@ login_tracker = LoginTracker(max_attempts=5, lockout_duration=900)
 user_manager = UserManager()
 
 # TB-US-034: Initialize session tracker. sessions.db is auto-created
-# at /home/jeversole/trainingbench/sessions.db (relative to systemd
-# WorkingDirectory). SessionTracker._init_database creates the
-# sessions table on first instantiation; no manual migration required.
+# at <repo-root>/sessions.db (relative to systemd WorkingDirectory).
+# SessionTracker._init_database creates the sessions table on first
+# instantiation; no manual migration required.
 session_tracker = SessionTracker()
 
 # Initialize power search service
@@ -332,7 +332,7 @@ class BulkActionRequest(BaseModel):
     usernames: List[str]
 
 
-# TB-US-019: training session workflow (direct port from stalite3)
+# TB-US-019: training session workflow
 class TrainingSessionRequest(BaseModel):
     session_name: str
     session_state: str  # 'not_started' | 'active' | 'completed'
@@ -718,9 +718,8 @@ async def update_settings_mode(
     return AppSettings.set_demo_mode(req.demo_mode, user_info["username"])
 
 
-# TB-US-033: /settings/rag-prompt and /settings/query-routes endpoints
-# (direct port from stalite3). Reads are open to any authed user; writes
-# require super user.
+# TB-US-033: /settings/rag-prompt and /settings/query-routes endpoints.
+# Reads are open to any authed user; writes require super user.
 
 @app.get("/settings/rag-prompt")
 async def get_rag_prompt(user_info: Dict = Depends(verify_web_auth)):
@@ -1285,11 +1284,11 @@ async def get_active_adapter():
     """
     Get the currently active PEFT adapter name (TB-US-035).
 
-    Direct port of stalite3's /active-adapter endpoint — same open
-    posture (no per-endpoint auth; gated by site-wide middleware).
-    Reports the module-level ACTIVE_ADAPTER / ACTIVE_ADAPTER_PATH
-    globals, which are populated from the TB_ACTIVE_ADAPTER env var
-    at startup. Returns {"adapter": null, "adapter_path": null} if
+    Open-posture endpoint (no per-endpoint auth; gated by site-wide
+    middleware). Reports the module-level ACTIVE_ADAPTER /
+    ACTIVE_ADAPTER_PATH globals, which are populated from the
+    TB_ACTIVE_ADAPTER env var at startup. Returns
+    {"adapter": null, "adapter_path": null} if
     no adapter is configured for this deployment.
     """
     return {
@@ -1988,7 +1987,7 @@ async def power_search_query(
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# Session Tracking Endpoints (TB-US-034 — direct port from stalite3)
+# Session Tracking Endpoints (TB-US-034)
 @app.get("/sessions/my-history")
 async def get_my_session_history(
     limit: int = 50,
@@ -4229,7 +4228,7 @@ async def add_training_run_checkpoint(
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# TB-US-019: Training session workflow (ported from stalite3) + training set export
+# TB-US-019: Training session workflow + training set export
 
 def _training_session_file(username: str) -> Path:
     """Per-user session JSON lives at logs/training_sessions/session_<u>.json."""
@@ -4260,8 +4259,8 @@ def _save_training_session(username: str, data: Dict) -> None:
 async def get_training_session(user_info: Dict = Depends(verify_web_auth)):
     """Return the current user's `{active_session, completed_sessions}`.
 
-    Non-training users get the empty-state response (not 403) — matches
-    stalite3's behavior per TB-US-019 R1.
+    Non-training users get the empty-state response (not 403) per
+    TB-US-019 R1.
     """
     try:
         if user_info.get("user_type") != "training":

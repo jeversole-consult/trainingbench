@@ -6,9 +6,8 @@ system prompt template), and `query_routes` (user-configurable
 retrieval augmentation rules). The file is the source of truth at
 request time; environment variables only seed the file on first run.
 
-TB-US-033: Direct port of stalite3's rag_prompt + query_routes
-surface onto TB master. Generic defaults (no Stalite-specific
-content).
+TB-US-033: rag_prompt + query_routes surface. Generic defaults
+(no domain-specific content).
 """
 
 import json
