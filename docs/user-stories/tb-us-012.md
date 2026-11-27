@@ -41,8 +41,8 @@ Deliverable-in-writing. Each requirement is a decision the
 playbook must resolve, not a code change.
 
 - [ ] R1: **Repo home decision.** Personal GitHub account
-      (`github.com/jeversole/trainingbench` or similar) vs a new
-      organization (`github.com/eversole-learning/trainingbench`).
+      (`github.com/<operator>/trainingbench` or similar) vs a new
+      organization (`github.com/<org>/trainingbench`).
       Depends on TB-US-013 outcome for the copyright holder.
 - [ ] R2: **Git history strategy.** Squash to a clean initial
       public commit vs preserve full history from the private

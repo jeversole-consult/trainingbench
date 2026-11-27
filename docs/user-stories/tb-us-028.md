@@ -32,9 +32,9 @@ and the classifier (TB-US-023) is reachable through one
 audit log (TB-US-024).
 
 The existing `POST /query` endpoint stays for backwards
-compatibility and so that pre-OT callers (and the stalite3
-patterns TB inherited) continue to work. New callers use
-`/ot/query`. In a future story the two could merge if desired.
+compatibility and so that pre-OT callers continue to work.
+New callers use `/ot/query`. In a future story the two could
+merge if desired.
 
 ## Requirements
 

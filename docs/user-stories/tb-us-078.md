@@ -285,7 +285,7 @@ questions) after smoke-run completes; count outputs ending with
 
 - **H78a — pipeline works end-to-end**: ✅ PASS
   - `_training_set_jsonl` in run #12 config:
-    `/home/jeversole/trainingbench/training/datasets/training_set_versions/v7.jsonl`
+    `<repo-root>/training/datasets/training_set_versions/v7.jsonl`
   - Run status: `completed`
   - 3 training steps logged in `training_run_metrics`
   - Adapter v6 auto-registered with `training_set_version_id=7`

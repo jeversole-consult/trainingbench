@@ -62,15 +62,15 @@ least one concrete source wired up to prove the architecture.
       a flat list of records. Example schema:
       ```json
       [
-        {"name": "Jesse Eversole", "role": "Founder",
-         "email": "operator@example.com", "phone": null},
-        {"name": "Ted Corvette", "role": "Collaborator",
-         "email": "tedcorvette@gmail.com", "phone": null}
+        {"name": "Alice Example", "role": "Founder",
+         "email": "alice@example.com", "phone": null},
+        {"name": "Bob Collaborator", "role": "Collaborator",
+         "email": "bob@example.com", "phone": null}
       ]
       ```
       Entity extraction matches names (case-insensitive
       substring) against prompts like
-      `"what is Jesse's email"`.
+      `"what is Alice's email"`.
 - [ ] R4: **No-match case.** If no lookup source extracts
       entities or no records match, return a clear response:
       `"No matching record found."` Log

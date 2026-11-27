@@ -251,8 +251,8 @@ stabilizes.
   identifies that TB-US-030 handles it, doesn't duplicate.
 - UI mockups beyond "a surface exists for X" named in R6.
 - Branding tweaks.
-- Changes to stalite3 (reference only — TB is master per
-  the sync-forward architecture).
+- Changes to downstream forks (TB is mainline per the
+  sync-forward architecture).
 
 ## Related
 

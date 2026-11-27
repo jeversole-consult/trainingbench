@@ -127,8 +127,8 @@ still a plausible scenario where it needs to execute. Specifically:
   addresses (weak hashing on `users.db`) is unchanged by the
   deferral — just not being actively fixed by TB directly.
 
-**Operational posture during deferral:** stalite3 users and TB
-users continue to log in using SHA-256 + global salt. The
+**Operational posture during deferral:** TB users continue to
+log in using SHA-256 + global salt. The
 `login_tracker` rate limit on `/auth/login` provides defense
 against online brute force (5 failures / 15-min IP lockout).
 Offline attack posture (if `users.db` leaks) is unchanged.
@@ -143,5 +143,5 @@ Known-weak and documented.
 - TB-US-015 R2 phase gate updated to reflect the conditional
   posture.
 - No code or user-facing changes result from this deferral.
-  stalite3 and TB continue to run with the known-weak hashing
-  pending the PM-US-004 decision.
+  TB continues to run with the known-weak hashing pending
+  the PM-US-004 decision.

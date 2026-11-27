@@ -36,8 +36,8 @@ and then correcting it, there is no path. The operator's
 i.e. this is how this works directive, I'm not asking you,
 I'm telling you because I know and you don't."*
 
-Neither stalite3 nor TB has this mode today (verified 2026-10-13
-via endpoint audit). It is a legitimate new feature. The core
+TB does not have this mode today (verified 2026-10-13 via
+endpoint audit). It is a legitimate new feature. The core
 insight: a directive is a **unary insertion into the training
 pipeline** — one Q + one A, no RAG involvement.
 

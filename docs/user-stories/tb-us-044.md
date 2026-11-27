@@ -226,7 +226,7 @@ decisions should resolve first where they conflict.
 - External MLOps tool integration (DVC / MLflow / W&B).
 - UI mockups.
 - Branding tweaks.
-- Changes to stalite3.
+- Changes to downstream forks.
 
 ## Related
 

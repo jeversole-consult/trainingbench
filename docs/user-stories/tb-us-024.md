@@ -47,7 +47,7 @@ machine-readable export.
       {
         "entry_id": "uuid4",
         "timestamp": "2026-10-14T15:23:11.428Z",
-        "username": "jeversole",
+        "username": "alice",
         "user_type": "training",
         "prompt": "...",
         "classification": {

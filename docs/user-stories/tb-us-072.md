@@ -198,7 +198,7 @@ visual issues:
   reach.
 - **Why "separate directory as if it is a separate machine".**
   Operator wants a hard isolation from the dev project dir
-  (`/home/jeversole/trainingbench/`). A sibling throwaway dir
+  (`<repo-root>/`). A sibling throwaway dir
   (`~/tb-acceptance-test/`) with its own venv + its own DB files +
   its own port + its own HuggingFace model cache would be ideal —
   but sharing the HF cache is acceptable (saves 16 GB redownload;

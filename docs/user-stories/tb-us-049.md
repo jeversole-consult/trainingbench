@@ -186,7 +186,7 @@ gate.
   - Scenario A (auto-gen path): PASS — password generated, flag=1, file exists with mode 600
   - Scenario B (self_change_password lifecycle): PASS — wrong current rejected, short new rejected, correct change clears flag + deletes file
   - Scenario C (env-var override): PASS — password honored, flag=0, no file written
-- **Schema migration verified live**: `users.db` on this install picked up the new column cleanly; all 4 existing users (admin, chat_user, tedcorvette, sfevers) default to must_change_password=0 — their passwords stay as-is
+- **Schema migration verified live**: `users.db` on this install picked up the new column cleanly; all existing users default to must_change_password=0 — their passwords stay as-is
 - **Service restart**: clean; uvicorn startup complete; `/static/login.html` and `/static/first-change-password.html` both 200; `/auth/login` returns proper 401 on bad credentials with lockout counter
 - **AC1 and AC2 code-verified** — not live-verified end-to-end because that would require wiping users.db (destructive to the running install). The auto-gen branch is covered by the Scenario A unit test, which exercises the same code paths
 

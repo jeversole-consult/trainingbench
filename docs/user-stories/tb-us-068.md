@@ -259,11 +259,12 @@ or deferred.**
 
 ### What shipped
 
-- **Phase A** ✅ Audit, PII redaction across 14 files (`admin_41727`
-  → `admin`, personal email → `operator@example.com`), stray-doc
-  cleanup (`docs/ot-context-for-claude-code_1.md`, `docs/sync/`,
-  `openclaw/`), branch rename `master` → `main`, GitHub repo
-  `jeversole-consult/trainingbench` created, SSH key
+- **Phase A** ✅ Audit, PII redaction across 14 files (install-
+  specific username → `admin`, personal email →
+  `operator@example.com`), stray-doc cleanup
+  (`docs/ot-context-for-claude-code_1.md`, `docs/sync/`,
+  `openclaw/`), branch rename `master` → `main`, pre-launch
+  GitHub repo created under a testing-ground org, SSH key
   `~/.ssh/github_tb_ed25519` generated + routed via `~/.ssh/config`
 - **Phase B** ✅ 5-commit arc + openclaw cleanup + TB-US-071 fix.
   Final `main` HEAD: `89478e5` (TB-US-071 login.js fix).

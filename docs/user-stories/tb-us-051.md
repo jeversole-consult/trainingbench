@@ -228,7 +228,7 @@ Story R10 called for `ALTER TABLE query_log ADD COLUMN experiment_id INTEGER`. *
 
 ### Verification
 
-- **1st restart startup log:** `[schema] {'db_path': '/home/jeversole/trainingbench/backend/db/trainingbench.db', 'migration_id': 'tb-us-051', 'seeded_default_agent': True}` → fresh DB created, default agent seeded ✓
+- **1st restart startup log:** `[schema] {'db_path': '<repo-root>/backend/db/trainingbench.db', 'migration_id': 'tb-us-051', 'seeded_default_agent': True}` → fresh DB created, default agent seeded ✓
 - **2nd restart startup log:** `seeded_default_agent: False` → idempotent (AC3) ✓
 - **Table inventory via sqlite query:** 9 target tables present + `schema_migrations` audit table; `agents` has 1 row (seed), everything else empty ✓
 - **schema_migrations:** 1 row, `tb-us-051`, no duplicates on re-run (INSERT OR IGNORE) ✓

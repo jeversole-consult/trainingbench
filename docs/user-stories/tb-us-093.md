@@ -206,7 +206,7 @@ turf, run on a single GPU**. Specifically:
   different base, RL from AI feedback, etc.) since bare Instruct is
   already ≈ published-leaderboard performance on GSM8K.
 - Deleting any trial history. All narrative stays as record.
-- Changing stalite-side plans. This is math-example scope only.
+- Changing downstream-fork plans. This is math-example scope only.
 - Legal / brand-risk review of the reframe. If the arc has already
   been shared externally (e.g., operator mentioned a post), the
   reframe strategy should include a public correction, but that's

@@ -202,7 +202,7 @@ byte-identical to the previous effective value.
 ### Verification
 
 - Service restarted cleanly; startup log line:
-  `[secrets] generated and wrote /home/jeversole/trainingbench/backend/db/.secrets (salt=legacy-preserved)`
+  `[secrets] generated and wrote <repo-root>/backend/db/.secrets (salt=legacy-preserved)`
 - `backend/db/.secrets` exists with mode `0600`, 43-char SECRET_KEY, legacy-preserved salt, created_at timestamp
 - Hash-determinism unit test: `hashlib.sha256(f"{get_password_salt()}{password}".encode())` byte-identical to pre-change hash → **existing passwords mathematically cannot have been invalidated**
 - `/auth/login` with bad credentials → proper 401 + lockout counter (not 500 crash)
