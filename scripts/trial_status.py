@@ -16,8 +16,8 @@ This script does NOT write to any database, does NOT call any HTTP
 endpoint, does NOT spawn subprocesses, and does NOT import any TB
 backend module. Safe to allowlist via:
 
-    "Bash(/home/jeversole/trainingbench/venv/bin/python
-         /home/jeversole/trainingbench/scripts/trial_status.py *)"
+    "Bash(<tb-repo>/venv/bin/python
+         <tb-repo>/scripts/trial_status.py *)"
 
 (Single-line in actual settings.json; split here for readability.)
 """
