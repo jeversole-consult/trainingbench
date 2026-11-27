@@ -213,7 +213,7 @@ to work as they did pre-story.
 
 ## Related
 
-- Motivated by [TB-US-086](tb-us-086.md) backend feature audit
+- Motivated by the pre-launch backend feature audit (see `docs/design/backend-feature-audit.md`)
 - Backend foundation: TB-US-044 (agent architecture), TB-US-052
   (versioning primitives), TB-US-063 (adapter versioning + API keys)
 - UI framework: TB-US-018 (left-nav drawer), TB-US-042 (white-theme)

@@ -1,7 +1,7 @@
 # TB Backend Feature Audit (resurface roadmap pre-US-005)
 
 **Status**: 2026-11-05 — audit complete; implementation stories TBD
-**Related story**: [TB-US-086](../user-stories/tb-us-086.md)
+**Scope**: backend feature audit prior to v0.1 launch cut.
 **Motivates**: TB-US-005 scope decision (public v0.1 cut has been
 deliberately held pending this audit)
 

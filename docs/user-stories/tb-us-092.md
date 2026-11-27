@@ -295,7 +295,7 @@ but a framing one.
 - [TB-US-057](tb-us-057.md) — the math-example arc kickoff
 - [TB-US-076](tb-us-076.md) — CoT-aware answer extraction (grader fixes)
 - [TB-US-081](tb-us-081.md) — multi-seed discipline + noise envelope
-- [TB-US-085](tb-us-085.md) — Trial #9 (closing trial, mismatched-harness numbers)
+- Trial #9 closing details (`docs/math-example/rank-sweep-results.md`)
 - [TB-US-091](tb-us-091.md) — accuracy backfill (first-wins semantics)
 - GSM8K paper: Cobbe et al. 2021, https://arxiv.org/abs/2110.14168
 - Memory files: `feedback_research_not_ready_to_publish.md`,

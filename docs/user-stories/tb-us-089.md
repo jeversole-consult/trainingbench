@@ -217,11 +217,12 @@ but not methodology.
 
 ## Related
 
-- [TB-US-085](tb-us-085.md) — Trial #9 close (arc end state)
+- Trial #9 close / arc end state (`docs/math-example/rank-sweep-results.md`)
 - [TB-US-082](tb-us-082.md) — Trial #8 first positive result
 - [TB-US-084](tb-us-084.md) — Methodology UI design spike
   (companion; this story grounds it)
-- [TB-US-086](tb-us-086.md) — Backend feature audit (companion)
+- Pre-launch backend feature audit
+  (`docs/design/backend-feature-audit.md`) — companion
 - `docs/math-example/methodology.md` — research protocol
 - `docs/math-example/sweet-spot-search-log.md` — chronological
   record

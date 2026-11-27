@@ -1,7 +1,7 @@
 # Trial #9 — Rank Sweep at Attention + MLP (TB-US-085)
 
 **Status**: Complete 2026-11-06
-**Related story**: [TB-US-085](../user-stories/tb-us-085.md)
+**Scope**: Trial #9 of the math-example research arc.
 **Preceded by**: [Trial #8](mlp-expansion-results.md) (rank 16 at
 attn+MLP; first positive capability-gain result)
 

@@ -53,7 +53,6 @@ the story files under `docs/user-stories/` with
 | [TB-US-091](docs/user-stories/tb-us-091.md) | Accuracy backfill from first harness experiment | 2026-11-06 |
 | [TB-US-087](docs/user-stories/tb-us-087.md) | Version lifecycle UI (6 component types) | 2026-11-05 |
 | [TB-US-088](docs/user-stories/tb-us-088.md) | Spreadsheet calculator surface | 2026-11-05 |
-| [TB-US-086](docs/user-stories/tb-us-086.md) | Backend feature audit | 2026-11-05 |
 | [TB-US-070](docs/user-stories/tb-us-070.md) | Experiments UI (full) | 2026-11-05 |
 | [TB-US-068](docs/user-stories/tb-us-068.md) | Math-example demo arc | 2026-11-06 |
 | [TB-US-063](docs/user-stories/tb-us-063.md) | Adapter promotion UI | 2026-10-30 |

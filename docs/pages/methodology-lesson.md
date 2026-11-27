@@ -215,7 +215,7 @@ made):
 - **Methodology**: [`docs/math-example/methodology.md`](../../docs/math-example/methodology.md)
 - **The reframe story**: [TB-US-093](../../docs/user-stories/tb-us-093.md)
 - **The fairness story**: [TB-US-092](../../docs/user-stories/tb-us-092.md)
-- **Original closing memory** (now historical): [TB-US-085](../../docs/user-stories/tb-us-085.md)
+- **Original closing memory** (now historical): see `docs/math-example/rank-sweep-results.md`
 
 If you find something we missed — a different bug, a missed
 check, a stronger reframe — open an issue. The arc is the

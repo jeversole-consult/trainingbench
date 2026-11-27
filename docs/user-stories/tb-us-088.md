@@ -137,8 +137,8 @@ produce calculator-augmented answers continue to do so.
 
 ## Related
 
-- [TB-US-086](tb-us-086.md) — backend feature audit (motivates)
-- [TB-US-037](tb-us-037.md) — Wire spreadsheet_calculator into
-  /query (completed 2026-10-14; this is the backend foundation)
+- Pre-launch backend feature audit (`docs/design/backend-feature-audit.md`) — motivates
+- Backend foundation: spreadsheet_calculator wired into /query
+  (completed 2026-10-14)
 - `backend/api/spreadsheet_calculator.py` — the capability
 - Soft-blocks: [TB-US-005](tb-us-005.md) public v0.1 cut
