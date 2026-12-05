@@ -17,6 +17,35 @@ install and are tracked as separate stories.
 
 ---
 
+## Two install paths
+
+**Recommended: `./install.sh`** — a guided walkthrough that handles
+everything in this document automatically. Prereq check, virtualenv
+creation, Python dependency install, env configuration, first-run
+startup, and an end-to-end smoke test. Handles the common failure
+modes with explicit error messages. Use this unless you want to
+walk the steps manually.
+
+```bash
+git clone <trainingbench-repo> my-project
+cd my-project
+./install.sh
+```
+
+The script asks for: install tier (GPU / CPU-only), LLM provider
+choice (peft / ollama / openai), admin email, port, and whether to
+seed the math-example demo. Passing `--defaults` skips the prompts
+and uses sensible defaults.
+
+**Manual: follow the step-by-step guide below.** Use this if you
+want to understand every command, or if you need to deviate from
+the defaults in ways the script doesn't anticipate. The manual
+walkthrough is also useful for debugging — if `./install.sh` fails
+at a particular step, you can run the corresponding manual command
+to see the raw output.
+
+---
+
 ## Supported environment
 
 This install path is documented and intended for:
