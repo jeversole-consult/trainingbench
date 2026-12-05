@@ -1,0 +1,70 @@
+# .scrub-targets — patterns that MUST NOT appear in a redacted
+# public publication of this repo.
+#
+# Consumed by scripts/publish-redacted.sh (TB-US-108) during
+# the pre-flight verification phase. Any match across tracked
+# files causes the publish to abort with an explicit file+line
+# report.
+#
+# Format:
+#   - One pattern per line
+#   - Lines starting with '#' are comments
+#   - Blank lines are ignored
+#   - Patterns are POSIX extended regexes (grep -E)
+#   - Be deliberate with word boundaries (\b) — bare substrings
+#     catch many false positives
+#
+# How to add a pattern:
+#   1. Confirm the string is leak-worthy (not a legitimate
+#      attribution or public reference)
+#   2. Add a word-bounded regex here with a comment above it
+#      explaining why
+#   3. Run `./scripts/publish-redacted.sh --dry-run` to verify
+#
+# Downstream forks (customer-engagement forks of TB) override
+# this file with their own project-specific patterns.
+
+# ---------------------------------------------------------------------
+# Customer engagement references
+# ---------------------------------------------------------------------
+
+# "stalite" in any form — customer engagement content that was
+# scrubbed under TB-US-106. "stalite-catch-up" etc. removed.
+\bstalite[0-9]*\b
+
+# ---------------------------------------------------------------------
+# Operator-local identifiers
+# ---------------------------------------------------------------------
+
+# Operator-local usernames from the dev install's users.db.
+# These ship nowhere; references to them in docs are the scrub target.
+\btedcorvette\b
+\bsfevers\b
+\bkweatherly\b
+
+# Operator's generated admin username specific to the dev install.
+# Fresh installs create `admin`, not `admin_41727`.
+\badmin_41727\b
+
+# Operator's personal email address.
+# Public installs get `admin@localhost` or operator-configured.
+eversolejesse@gmail\.com
+
+# Operator's filesystem paths. INSTALL.md + others use
+# `/path/to/trainingbench` or `<repo-root>` placeholders.
+/home/jeversole/
+
+# "jeversole" as a BARE word (prose contexts). Deliberately NOT
+# catching `jeversole-consult` (legitimate pre-transfer TB
+# attribution per operator decision 2026-12-05). The negative
+# lookahead `jeversole(?!-consult)` would be ideal but basic grep
+# -E lacks it; this pattern uses a word-boundary + non-dash
+# lookahead via character class instead.
+\bjeversole\b[^-]
+
+# ---------------------------------------------------------------------
+# Known safe (documented here so they don't get added by mistake)
+# ---------------------------------------------------------------------
+#   jeversole-consult      -- legitimate pre-transfer TB attribution
+#   Jesse Eversole         -- legitimate author / copyright holder
+#   Eversole Learning, LLC -- license holder entity

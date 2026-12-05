@@ -15,9 +15,9 @@ new public remote — so that:
 
 1. TB can be launched to `eversole-learning` on launch day
    without leaking pre-scrub git history via `git log -S`
-2. Any downstream TB fork (a customer-engagement fork like
-   stalite3, for example) can publish a redacted version of
-   itself without exposing proprietary content in history
+2. Any downstream TB fork (a customer-engagement fork can
+   publish a redacted version of itself without exposing
+   proprietary content in history
 3. The procedure is a reusable **tool**, not a one-time
    operator ritual
 
@@ -67,14 +67,11 @@ when the business is ready, timing TBD.
   pattern per line (regex or plain string, documented).
   Comments allowed (lines starting with `#`). Blank lines
   ignored. Captures all terms that must NOT appear in the
-  redacted publication. Initial content for TB operator use:
-  - `stalite`, `Stalite`, `stalite3`
-  - `tedcorvette`, `sfevers`, `kweatherly`
-  - `eversolejesse@gmail.com`, `admin_41727`
-  - `jeversole` only in bare prose contexts — NOT
-    `jeversole-consult` (legitimate TB attribution per
-    operator decision 2026-12-05)
-  - `/home/jeversole/` in filesystem-path contexts
+  redacted publication. See the `.scrub-targets` file at
+  repo root for TB's initial patterns (customer-engagement
+  terms, operator-local identifiers, personal email,
+  filesystem paths). Legitimate attributions that must NOT
+  be scrubbed are documented there as comments.
 
   Users forking TB for their own projects provide their own
   `.scrub-targets` carrying their customer terms.
@@ -227,10 +224,10 @@ the operator a ready-to-push artifact, not a fait accompli.
 
 ### Collaborator use case concretely
 
-A customer-engagement fork like stalite3 could run:
+A customer-engagement fork would run:
 
 ```bash
-cd ~/customer3/
+cd ~/customer-fork/
 ./scripts/publish-redacted.sh --target-branch public --dry-run
 ```
 
