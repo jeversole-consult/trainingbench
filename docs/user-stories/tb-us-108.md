@@ -1,9 +1,10 @@
 # TB-US-108: `scripts/publish-redacted.sh` — produce a redacted-history branch ready for public push
 
-**Status**: Backlog (drafted; awaiting scheduled implementation)
+**Status**: Completed
 **Created**: 2026-12-05
+**Completed**: 2026-12-05
 **Author**: Jesse Eversole
-**Commit hash(es)**: <filled in on completion>
+**Commit hash(es)**: `af4ab83` (draft), `72f7976` (implementation)
 
 ## Story
 
