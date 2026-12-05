@@ -38,11 +38,14 @@ TB_VENV="$TB_INSTALL_DIR/venv"
 TB_ENV_FILE="$TB_INSTALL_DIR/.env"
 TB_ENV_EXAMPLE="$TB_INSTALL_DIR/.env.example"
 
-# Defaults the user can override via walkthrough (Phase A: Linux-only)
-DEFAULT_PORT=8005
-DEFAULT_LLM_PROVIDER="ollama"
-DEFAULT_OLLAMA_MODEL="llama3.1:8b"
-DEFAULT_ADMIN_EMAIL="admin@localhost"
+# Defaults the user can override via walkthrough (Phase A: Linux-only).
+# Env vars (if set before invoking install.sh) take precedence over the
+# built-in defaults, so --defaults respects pre-exported configuration:
+#   APP_PORT=18005 ./install.sh --defaults   # uses port 18005
+DEFAULT_PORT="${APP_PORT:-8005}"
+DEFAULT_LLM_PROVIDER="${LLM_PROVIDER:-ollama}"
+DEFAULT_OLLAMA_MODEL="${OLLAMA_MODEL:-llama3.1:8b}"
+DEFAULT_ADMIN_EMAIL="${DEFAULT_ADMIN_EMAIL:-admin@localhost}"
 
 RED=$'\033[0;31m'
 YELLOW=$'\033[0;33m'
