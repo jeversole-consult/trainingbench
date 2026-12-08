@@ -138,20 +138,18 @@ function applyRoleBasedUI() {
 
     // Chat user: Hide distracting elements and simplify interface
     if (userType === 'chat') {
-        // Change subtitle to "AI Chat Agent" with larger font
         const headerSubtitle = document.querySelector('header .header-content p');
         if (headerSubtitle) {
-            headerSubtitle.textContent = 'AI Chat Agent';
+            headerSubtitle.textContent = 'Agent Builder';
             headerSubtitle.style.fontSize = '1.3em';
             headerSubtitle.style.fontWeight = '500';
         }
     } else if (userType === 'training') {
         console.log('🎓 TRAINING USER MODE ACTIVATED');
 
-        // Training user: Change subtitle to "AI Training Agent" with larger font
         const headerSubtitle = document.querySelector('header .header-content p');
         if (headerSubtitle) {
-            headerSubtitle.textContent = 'AI Training Agent';
+            headerSubtitle.textContent = 'Agent Builder';
             headerSubtitle.style.fontSize = '1.3em';
             headerSubtitle.style.fontWeight = '500';
         }

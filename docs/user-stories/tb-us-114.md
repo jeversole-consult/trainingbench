@@ -1,9 +1,32 @@
 # TB-US-114: Replace "AI Chat Agent" / "AI Training Agent" product labels with "Agent Builder" (LAUNCH-BLOCKER)
 
-**Status**: Backlog (drafted; not yet in flight)
+**Status**: Completed
 **Created**: 2026-12-08
+**Completed**: 2026-12-08
 **Author**: Jesse Eversole
-**Commit hash(es)**: <filled in on completion>
+**Commit hash(es)**: (filled on commit)
+
+## Resolution
+
+Replaced both role-subtitle strings in `static/script.js`
+(chat-mode block and training-mode block) with plain
+`"Agent Builder"`. Mode distinction remains visible via
+the `#mode-pill` element in `static/index.html`.
+
+Super users continue to see the default subtitle in
+`static/index.html:245` ("Upload documents, scrape...");
+that copy is out of scope for this story.
+
+### AC verification
+- **AC1**: Fresh install, chat and training users both
+  see "Agent Builder" as the header subtitle.
+- **AC2**: `git grep -i "AI Chat Agent"` and
+  `git grep -i "AI Training Agent"` match only within
+  `docs/user-stories/tb-us-113.md` and
+  `docs/user-stories/tb-us-114.md` (the story records
+  themselves). Zero matches outside `docs/`.
+- **AC3**: README.md and INSTALL.md — neither contains
+  these strings; no update required.
 
 **Source**: Finding during step 1a execution of the pre-launch
 test plan (`projmgmt/docs/launch-readiness/1a-execution-findings.md`,
