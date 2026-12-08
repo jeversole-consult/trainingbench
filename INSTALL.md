@@ -154,7 +154,42 @@ of this guide assumes a working CUDA environment.
 
 ---
 
-## Step 2: Clone TrainingBench into a project directory
+## Step 2: Install Ollama
+
+Ollama is the default LLM backend for first-run chat. A fresh
+install has no trained adapter yet, so chat on day one needs
+an LLM provider — Ollama is the free, local-only option.
+**Both tiers need this unless you plan to set
+`LLM_PROVIDER=openai` in `.env` or already have a trained
+adapter to drop in.**
+
+Install Ollama with the official installer (`zstd` is already
+in Step 1's apt list):
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+Pull the default base model:
+
+```bash
+ollama pull llama3.1:8b
+```
+
+Verify Ollama is reachable:
+
+```bash
+curl http://localhost:11434/api/tags
+```
+
+You should see JSON that lists `llama3.1:8b` among the
+installed models. If `curl` can't connect, confirm the
+`ollama` service is running (`systemctl status ollama` on
+Ubuntu) before continuing.
+
+---
+
+## Step 3: Clone TrainingBench into a project directory
 
 TrainingBench installs are per-project. Pick a directory name that
 reflects the project you are building, not just "trainingbench":
@@ -170,7 +205,7 @@ You will run the rest of this guide from inside `~/projects/my-project`
 
 ---
 
-## Step 3: Create a virtualenv and install Python dependencies
+## Step 4: Create a virtualenv and install Python dependencies
 
 Inside the project directory:
 
@@ -180,7 +215,7 @@ source venv/bin/activate
 pip install --upgrade pip
 ```
 
-### Step 3a: Match torch to your CUDA driver — important
+### Step 4a: Match torch to your CUDA driver — important
 
 The default `torch` wheel on PyPI is currently built against CUDA
 13.x. If your NVIDIA driver's reported max CUDA version is **12.x**
@@ -198,7 +233,7 @@ pip install torch --index-url https://download.pytorch.org/whl/cu128
 If `nvidia-smi` shows CUDA 13.x, skip this step — the default torch
 wheel will work.
 
-### Step 3b: Install the remaining dependencies
+### Step 4b: Install the remaining dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -224,7 +259,7 @@ brings in dozens of packages. The versions in the file are floors
 
 ---
 
-## Step 4: Configure the environment
+## Step 5: Configure the environment
 
 TrainingBench reads configuration from environment variables. Copy
 the example file and edit it to match your environment:
@@ -259,34 +294,24 @@ want to pin the values.
 
 ### About the LLM backend choice
 
-TrainingBench can use either a PEFT-trained adapter (your own
-fine-tuned model) or Ollama (a separately-installed local model
-server) for RAG generation. For a first install with no trained
-adapter yet, set `LLM_PROVIDER=ollama` and make sure Ollama is
-running with the configured model pulled.
+`LLM_PROVIDER` picks how TrainingBench generates responses:
 
-Install Ollama first (its official installer requires `zstd` —
-already included in the Step 1 prereqs above):
-
-```bash
-curl -fsSL https://ollama.com/install.sh | sh
-```
-
-Then pull the model:
-
-```bash
-# Only needed if you set LLM_PROVIDER=ollama
-ollama pull llama3.1:8b
-```
-
-If you set `LLM_PROVIDER=peft` without a trained adapter, the backend
-will start but RAG queries return a "LLM not configured" fallback
-message. Training your first adapter is a separate task — see the
-training pipeline at `training/math/`.
+- `ollama` — use the local Ollama server you installed in
+  Step 2. The quick-start default and the right choice for
+  a first install.
+- `peft` — use a PEFT adapter you've trained. The backend
+  will start without one, but RAG queries return a
+  "LLM not configured" fallback until you train and point
+  the backend at an adapter. Training your first adapter
+  is a separate task — see the training pipeline at
+  `training/math/`.
+- `openai` — proxy to the OpenAI API. Requires an API key
+  in `.env`. Useful if you want to skip Ollama and don't
+  have a trained adapter yet.
 
 ---
 
-## Step 5: Start the backend
+## Step 6: Start the backend
 
 From the project directory, with the venv active:
 
@@ -352,7 +377,7 @@ What you should see once you're in:
 
 ---
 
-## Step 6: Verify the install end-to-end
+## Step 7: Verify the install end-to-end
 
 The previous step proved the backend can start. This step proves the
 training pipeline is wired correctly all the way through to your GPU.
@@ -436,7 +461,7 @@ under systemd.
 | Symptom | Likely cause | What to try |
 |---|---|---|
 | `pip install` errors on `torch` or `bitsandbytes` wheels | Python older than 3.10, or no matching wheel for your platform | Use Python 3.11/3.12/3.13 and recreate the venv |
-| `torch.cuda.is_available()` is False after install | Default cu130 torch wheel pulled, but driver only supports CUDA 12.x | See Step 3a — reinstall torch from the cu128 index |
+| `torch.cuda.is_available()` is False after install | Default cu130 torch wheel pulled, but driver only supports CUDA 12.x | See Step 4a — reinstall torch from the cu128 index |
 | `nvidia-smi` does not list a GPU | NVIDIA driver not installed correctly | Reinstall the driver; reboot |
 | Backend starts but training fails with "CUDA out of memory" | GPU has less than ~16 GB VRAM, or other processes are holding VRAM | Use a smaller `--max-length`, fewer `--max-train-samples`, pick a smaller base model via `--model`, or stop other GPU processes (`nvidia-smi --query-compute-apps=pid,used_memory --format=csv`) |
 | Trainer fails with "TensorBoardCallback requires tensorboard to be installed" | HF Trainer default includes a TensorBoard callback | Already handled: `train.py` sets `report_to="none"`. If you hit this with a fresh branch, either upgrade or install `pip install tensorboard` |
