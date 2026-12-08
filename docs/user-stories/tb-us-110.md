@@ -1,9 +1,30 @@
 # TB-US-110: INSTALL.md should mention `zstd` as Ollama install prereq
 
-**Status**: Backlog (drafted; not yet in flight)
+**Status**: Completed
 **Created**: 2026-12-08
+**Completed**: 2026-12-08
 **Author**: Jesse Eversole
-**Commit hash(es)**: <filled in on completion>
+**Commit hash(es)**: (filled on commit)
+
+## Resolution
+
+Two changes in INSTALL.md:
+
+1. Step 1 (prereqs) apt command now includes `zstd` with a
+   bullet below explaining that Ollama's installer requires
+   it and that it's harmless to install even on non-Ollama
+   installs.
+2. The LLM-backend section now walks the user through
+   installing Ollama (`curl … | sh`) with a note that the
+   installer's zstd dependency is covered by Step 1,
+   immediately before the `ollama pull llama3.1:8b` call.
+
+### AC verification
+- **AC1**: A user following INSTALL.md to install Ollama
+  for Tier B no longer hits the "requires zstd" error — the
+  package is installed as part of Step 1.
+- **AC2**: zstd is listed in Step 1's apt command with an
+  accompanying bullet explaining its purpose.
 
 **Source**: Finding during step 1a execution of the pre-launch
 test plan (`projmgmt/docs/launch-readiness/1a-execution-findings.md`,

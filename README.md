@@ -49,13 +49,18 @@ staged-progression narrative.
 ## Install
 
 ```bash
+# Debian / Ubuntu prerequisites (other OSes: see INSTALL.md Step 1)
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip git
+
 git clone https://github.com/eversole-learning/trainingbench
 cd trainingbench
 ./install.sh
 ```
 
-Full walkthrough with prerequisites, GPU vs CPU tracks, first-login
-flow, and troubleshooting: **[INSTALL.md](INSTALL.md)**.
+Full walkthrough with full prerequisite list, GPU vs CPU tracks,
+first-login flow, and troubleshooting:
+**[INSTALL.md](INSTALL.md)**.
 
 **Hardware:** one NVIDIA GPU with ≥16 GB VRAM (RTX 3090 verified).
 CPU-only installs (Track B) work for everything except adapter training.

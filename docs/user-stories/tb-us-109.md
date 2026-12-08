@@ -1,9 +1,31 @@
 # TB-US-109: README quick-start should reference INSTALL.md Step 1 prereqs
 
-**Status**: Backlog (drafted; not yet in flight)
+**Status**: Completed
 **Created**: 2026-12-08
+**Completed**: 2026-12-08
 **Author**: Jesse Eversole
-**Commit hash(es)**: <filled in on completion>
+**Commit hash(es)**: (filled on commit)
+
+## Resolution
+
+README.md Install section now includes an Ubuntu/Debian
+apt-install line BEFORE the `./install.sh` invocation with
+an inline hint to INSTALL.md Step 1 for other OSes. The
+existing full-walkthrough callout to INSTALL.md remains
+below for the additional prereqs (OCR, PDF, build-essential,
+zstd, etc.).
+
+### AC verification
+- **AC1**: On a stock Ubuntu 24.04 install, following the
+  README quick-start verbatim installs the minimum prereqs
+  (python3, python3-venv, python3-pip, git) before invoking
+  `./install.sh`. No "pip3 not found" abort.
+- **AC2**: python3, python3-venv, python3-pip, git are
+  embedded in README. Additional prereqs are in INSTALL.md
+  Step 1 and reached via the explicit link.
+- **AC3**: Non-Ubuntu users hit the inline "other OSes:
+  see INSTALL.md Step 1" pointer before running
+  `./install.sh`.
 
 **Source**: Finding during step 1a execution of the pre-launch
 test plan (`projmgmt/docs/launch-readiness/1a-execution-findings.md`,

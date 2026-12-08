@@ -117,7 +117,8 @@ sudo apt install -y \
     git \
     tesseract-ocr \
     poppler-utils \
-    build-essential
+    build-essential \
+    zstd
 ```
 
 - `python3-venv` is needed for creating isolated environments.
@@ -128,6 +129,8 @@ sudo apt install -y \
 - `build-essential` is needed by some Python packages (notably
   `bitsandbytes`) when prebuilt wheels are not available for your
   platform.
+- `zstd` is required by Ollama's official installer (Track B). Harmless
+  to install even if you choose a different LLM backend.
 
 ### NVIDIA driver
 
@@ -260,7 +263,16 @@ TrainingBench can use either a PEFT-trained adapter (your own
 fine-tuned model) or Ollama (a separately-installed local model
 server) for RAG generation. For a first install with no trained
 adapter yet, set `LLM_PROVIDER=ollama` and make sure Ollama is
-running with the configured model pulled:
+running with the configured model pulled.
+
+Install Ollama first (its official installer requires `zstd` —
+already included in the Step 1 prereqs above):
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+Then pull the model:
 
 ```bash
 # Only needed if you set LLM_PROVIDER=ollama
