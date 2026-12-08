@@ -7,7 +7,6 @@ Handles user authentication, roles, and database operations.
 import os
 import sqlite3
 import hashlib
-import secrets
 from typing import Optional, Dict, List
 from datetime import datetime
 from pathlib import Path
@@ -38,29 +37,15 @@ DEFAULT_CHAT_EMAIL = os.getenv("DEFAULT_CHAT_EMAIL", "chat@localhost")
 # time so the auto-generated / env / legacy-preserved value wins.
 from api.secrets_manager import get_password_salt as _get_password_salt
 
-# TB-US-049: path for the first-run admin credentials file. Written on
-# fresh install when DEFAULT_ADMIN_PASSWORD is unset; deleted on first
-# successful password change.
+# TB-US-116: path for legacy first-run admin credentials file. No longer
+# written by fresh installs (admin seeds with password "changeme"), but
+# still cleaned up on first password change for upgrade installs that
+# have the file on disk from a pre-TB-US-116 seeding.
 FIRST_RUN_ADMIN_FILE = Path("logs/first-run-admin.txt")
 
 
-def _write_first_run_admin_file(username: str, password: str) -> None:
-    """Write first-run admin credentials to a chmod-600 file atomically."""
-    FIRST_RUN_ADMIN_FILE.parent.mkdir(parents=True, exist_ok=True)
-    tmp = FIRST_RUN_ADMIN_FILE.with_suffix(".tmp")
-    tmp.write_text(
-        f"username: {username}\npassword: {password}\n"
-        f"generated_at: {datetime.now().isoformat()}\n"
-        "You will be forced to change this password on first login.\n"
-        "This file is auto-deleted after your first password change.\n",
-        encoding="utf-8",
-    )
-    tmp.chmod(0o600)
-    tmp.replace(FIRST_RUN_ADMIN_FILE)
-
-
 def _delete_first_run_admin_file() -> None:
-    """Remove the first-run admin credentials file if present."""
+    """Remove the legacy first-run admin credentials file if present."""
     try:
         FIRST_RUN_ADMIN_FILE.unlink(missing_ok=True)
     except OSError:
@@ -155,24 +140,24 @@ class UserManager:
             conn.commit()
 
             # Check if any users exist, if not create default super user.
-            # TB-US-049: if DEFAULT_ADMIN_PASSWORD env var is unset, generate
-            # a random 24-char passphrase, flag must_change_password=1, and
-            # write credentials to logs/first-run-admin.txt (chmod 600) so
-            # the operator can recover them if stdout was missed.
+            # TB-US-116: admin seeds with password "changeme" + forced
+            # password change on first login (matches tbench). Operator
+            # overrides via DEFAULT_ADMIN_PASSWORD in .env for dev/CI;
+            # when env is set, no forced change on first login.
             cursor.execute("SELECT COUNT(*) FROM users")
             if cursor.fetchone()[0] == 0:
                 env_password = os.getenv("DEFAULT_ADMIN_PASSWORD")
                 if env_password:
-                    generated_password = env_password
+                    admin_password = env_password
                     must_change = 0
                 else:
-                    generated_password = secrets.token_urlsafe(18)
+                    admin_password = DEFAULT_ADMIN_PASSWORD
                     must_change = 1
 
                 print("No users found. Creating default super user...")
                 self.create_user(
                     username=DEFAULT_ADMIN_USERNAME,
-                    password=generated_password,
+                    password=admin_password,
                     user_type="super",
                     email=DEFAULT_ADMIN_EMAIL,
                     must_change_password=must_change,
@@ -184,17 +169,14 @@ class UserManager:
                         "FIRST-RUN ADMIN CREDENTIALS\n"
                         + "=" * 60 + "\n"
                         f"  username: {DEFAULT_ADMIN_USERNAME}\n"
-                        f"  password: {generated_password}\n"
+                        f"  password: {admin_password}\n"
                         "You will be forced to change this password on\n"
-                        "first login. Credentials also written to\n"
-                        "logs/first-run-admin.txt (chmod 600). That file\n"
-                        "is auto-deleted after your first password change.\n"
+                        "first login.\n"
                         + "=" * 60 + "\n"
                     )
                     print(banner)
-                    _write_first_run_admin_file(DEFAULT_ADMIN_USERNAME, generated_password)
                 else:
-                    print(f"Default super user created: {DEFAULT_ADMIN_USERNAME} / {generated_password}")
+                    print(f"Default super user created: {DEFAULT_ADMIN_USERNAME} / {admin_password}")
                     print("IMPORTANT: Change this password immediately!")
 
             # TB-US-104: seed a default chat user if none exist.

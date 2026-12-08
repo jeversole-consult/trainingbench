@@ -15,8 +15,7 @@
 #
 # Credential sources (in priority order):
 #   1. --admin-password / --chat-password flags
-#   2. logs/first-run-admin.txt (admin only)
-#   3. defaults: admin=unknown, chat=changeme
+#   2. defaults: admin=changeme, chat=changeme (TB-US-116)
 #
 # Exit code:
 #   0 if all checks pass; 1 if any failed.
@@ -27,6 +26,9 @@ TB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PORT="${APP_PORT:-8005}"
 ADMIN_PW=""
 CHAT_PW="changeme"
+# TB-US-116: admin seeds with "changeme" + forced change on first login.
+# Overridable via --admin-password when DEFAULT_ADMIN_PASSWORD was set
+# in .env at install time.
 SKIP_CHAT=0
 
 RED=$'\033[0;31m'
@@ -52,9 +54,8 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-# Fall back to logs/first-run-admin.txt for admin password if not given
-if [[ -z "$ADMIN_PW" && -f "$TB_DIR/logs/first-run-admin.txt" ]]; then
-    ADMIN_PW=$(grep -oE "^password: .+" "$TB_DIR/logs/first-run-admin.txt" | head -1 | cut -d' ' -f2- || echo "")
+if [[ -z "$ADMIN_PW" ]]; then
+    ADMIN_PW="changeme"
 fi
 
 BASE_URL="http://127.0.0.1:$PORT"

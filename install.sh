@@ -525,14 +525,15 @@ if [[ "$service_up" != "1" ]]; then
 fi
 ok "Service responding on port $APP_PORT"
 
-# Extract first-run admin password from stdout banner
+# TB-US-116: admin seeds with "changeme" + forced change on first login,
+# matching tbench. Prefer the banner readback (handles env-override
+# cases where the operator set DEFAULT_ADMIN_PASSWORD in .env) and fall
+# back to the known default.
 ADMIN_PASSWORD=$(grep -A1 "FIRST-RUN ADMIN" "$TB_FIRSTRUN_STDOUT" | grep -oE "password: .+" | head -1 | cut -d' ' -f2- || echo "")
-if [[ -z "$ADMIN_PASSWORD" && -f "$TB_INSTALL_DIR/logs/first-run-admin.txt" ]]; then
-    ADMIN_PASSWORD=$(grep -oE "^password: .+" "$TB_INSTALL_DIR/logs/first-run-admin.txt" | head -1 | cut -d' ' -f2- || echo "")
+if [[ -z "$ADMIN_PASSWORD" ]]; then
+    ADMIN_PASSWORD="changeme"
 fi
-if [[ -n "$ADMIN_PASSWORD" ]]; then
-    ok "First-run admin password captured from startup banner"
-fi
+ok "First-run admin password captured"
 
 # ---------------------------------------------------------------------
 # Step 8 — Smoke test
@@ -608,7 +609,7 @@ fi
 echo "================================================================"
 echo ""
 echo "Credentials:"
-echo "  Admin login: see ${BOLD}logs/first-run-admin.txt${RESET}"
+echo "  Admin login: username ${BOLD}admin${RESET} / password ${BOLD}changeme${RESET} (change on first login)"
 echo "  Chat login:  username ${BOLD}tbench${RESET} / password ${BOLD}changeme${RESET} (change on first login)"
 echo ""
 echo "To start TrainingBench:"

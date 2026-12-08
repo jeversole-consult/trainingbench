@@ -239,7 +239,7 @@ Open `.env` in an editor. At minimum, decide on the following:
 |---|---|---|
 | `APP_PORT` | Port the backend listens on | `8000` |
 | `DEFAULT_ADMIN_USERNAME` | Username of the seeded super-admin | `admin` |
-| `DEFAULT_ADMIN_PASSWORD` | Password of the seeded super-admin | **If unset: auto-generated random 24-char password on first boot, printed to stdout + written to `logs/first-run-admin.txt` (chmod 600). You'll be forced to change it on first login.** |
+| `DEFAULT_ADMIN_PASSWORD` | Password of the seeded super-admin | **If unset: `changeme`, with forced password change on first login.** Override in `.env` for a custom first-boot password (no forced change). |
 | `SECRET_KEY` | Cookie/token signing secret | **If unset: auto-generated to `backend/db/.secrets` (chmod 600, gitignored) on first boot.** Only override if you need to pin the value for multi-replica or CI. |
 | `PASSWORD_SALT` | Password hash salt | **If unset: auto-generated to `backend/db/.secrets`.** Same note as SECRET_KEY. |
 | `DEFAULT_ADMIN_EMAIL` | Email recorded on the seeded admin user | **set to your own address** — the `.env.example` placeholder does not route anywhere |
@@ -305,11 +305,10 @@ in the repo. Watch stdout — several startup banners confirm each step:
 - **`backend/db/trainingbench.db`** with the agents + versioning
   tables + seeded `default` agent. Log line: `[schema] {...
   seeded_default_agent: True}`
-- **`users.db`** seeded with a super-admin. If you did NOT set
-  `DEFAULT_ADMIN_PASSWORD`, you'll see a prominent banner with the
-  auto-generated password + instructions. Credentials also written to
-  `logs/first-run-admin.txt` (chmod 600) — this file is auto-deleted
-  after you change your password.
+- **`users.db`** seeded with a super-admin `admin / changeme` (unless
+  `DEFAULT_ADMIN_PASSWORD` is set in `.env`) and a chat user
+  `tbench / changeme`. Both are flagged for forced password change
+  on first login.
 - **`sessions.db`** for login/logout session tracking
 - **`app_settings.json`** for runtime-modifiable configuration
 - **Legacy `chroma_db/`** created as an empty vector store (legacy
@@ -332,15 +331,12 @@ TrainingBench login page.
 **If you set `DEFAULT_ADMIN_PASSWORD` in `.env`:** log in with those
 credentials. You're immediately in the Chat tab.
 
-**If you did NOT set it (auto-generated path):**
+**If you did NOT set it:**
 
-1. Get the auto-generated password from either the stdout banner or
-   `cat logs/first-run-admin.txt`
-2. Log in with `DEFAULT_ADMIN_USERNAME` + that password
-3. You'll be forced to the password-change page — set a new password
-   (minimum 10 characters). The `logs/first-run-admin.txt` file is
-   deleted automatically on successful change.
-4. You land in the Chat tab with the welcome banner visible.
+1. Log in with `admin / changeme`.
+2. You'll be forced to the password-change page — set a new password
+   (minimum 10 characters).
+3. You land in the Chat tab with the welcome banner visible.
 
 ### First-login tour
 
@@ -445,9 +441,9 @@ under systemd.
 | Backend starts but training fails with "CUDA out of memory" | GPU has less than ~16 GB VRAM, or other processes are holding VRAM | Use a smaller `--max-length`, fewer `--max-train-samples`, pick a smaller base model via `--model`, or stop other GPU processes (`nvidia-smi --query-compute-apps=pid,used_memory --format=csv`) |
 | Trainer fails with "TensorBoardCallback requires tensorboard to be installed" | HF Trainer default includes a TensorBoard callback | Already handled: `train.py` sets `report_to="none"`. If you hit this with a fresh branch, either upgrade or install `pip install tensorboard` |
 | Login page returns 404 in browser | Wrong host/port, or backend not running | Confirm `APP_PORT` matches the port you typed; check terminal for tracebacks |
-| Admin login fails + no `DEFAULT_ADMIN_PASSWORD` in .env | Auto-generated password: check for it | `cat logs/first-run-admin.txt` (file auto-deleted after first password change) OR scroll back on service stdout for the credentials banner |
+| Admin login fails on fresh install | Try the seeded default | `admin / changeme`. You'll be forced to change it on first login. |
 | Admin login fails + password set in .env | `.env` not loaded, or password mismatch | Confirm `DEFAULT_ADMIN_PASSWORD` in `.env` matches what you type. (`.env` must be in the project root and the backend must have been started from there.) |
-| Lost admin password entirely | `logs/first-run-admin.txt` deleted after first change; no recovery UI yet | Nuclear option: stop service, `rm users.db`, restart — new auto-generated admin, lose other user accounts. Future-proof: back up `users.db` after setting things up |
+| Lost admin password after first change | No recovery UI yet | Nuclear option: stop service, `rm users.db`, restart — admin re-seeds with `changeme`, but you lose other user accounts. Future-proof: back up `users.db` after setting things up. |
 | Smoke train hangs at "Loading base model" | First-time HuggingFace download | Wait — it is downloading approximately 16 GB |
 | Launch endpoint returns 409 Conflict | Another training run is still active | Visit Training Runs page, cancel the active run, retry. One run at a time by design |
 | Training run shows "failed" immediately with "TB restarted" | Service restarted while this run was active | Expected behavior — startup reconciliation marks orphaned subprocesses as failed. Launch a new run |
