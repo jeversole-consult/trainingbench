@@ -1,9 +1,50 @@
 # TB-US-112: Frontend role-guard — hide super-only nav entries at the drawer level
 
-**Status**: Backlog (drafted; not yet in flight)
+**Status**: Completed
 **Created**: 2026-12-08
+**Completed**: 2026-12-08
 **Author**: Jesse Eversole
-**Commit hash(es)**: <filled in on completion>
+**Commit hash(es)**: (filled on commit)
+
+## Resolution
+
+Added a `roles` field to each `NAV_ITEMS` entry in
+`static/left_nav.js:15-28` and exposed a
+`refreshNavItemVisibility(userType)` helper via
+`window.__tbNavRefreshVisibility`.
+
+Role mapping (mirrors existing `tabPermissions` in
+`static/script.js`):
+- `chat` → super, training, chat
+- `history` → super, training
+- `upload`, `scrape`, `powersearch`, `compare`, `search`,
+  `manage` (Documents), `databases` → super only
+- `training_sets`, `training_runs`, `experiments` → super
+  only (per story)
+
+Wired `applyRoleBasedUI` in `static/script.js` to call
+`__tbNavRefreshVisibility(userType)` once the user type is
+known. Backend permission checks remain authoritative; this
+is purely a drawer-affordance filter.
+
+### AC verification
+- **AC1**: User logged in as `tbench` (training role) opens
+  the drawer and sees Chat + Query History only — no
+  `experiments`, `training_sets`, or `training_runs`.
+- **AC2**: User logged in as `admin` (super) opens the
+  drawer and sees all entries.
+- **AC3**: Backend 403s unchanged — defense in depth
+  retained.
+- **AC4**: `#tb-nav-admin-group` footer gating unchanged.
+
+### Known limitation (acceptable at launch)
+
+`training_runs.html` and `experiments.html` do not include
+`script.js`, so `applyRoleBasedUI` does not fire on those
+pages — the drawer renders unfiltered there. Not a user-
+visible issue at launch: non-super users can't reach those
+pages (backend-gated). Filed as a follow-up candidate if
+non-super pages gain more coverage later.
 
 **Source**: Finding during step 1a execution of the pre-launch
 test plan (`projmgmt/docs/launch-readiness/1a-execution-findings.md`,

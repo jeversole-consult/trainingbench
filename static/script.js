@@ -272,6 +272,13 @@ function applyRoleBasedUI() {
         if (voiceBtn) voiceBtn.disabled = false;
     }
 
+    // TB-US-112: hide drawer entries the current role cannot use.
+    if (typeof window.__tbNavRefreshVisibility === 'function') {
+        try { window.__tbNavRefreshVisibility(userType); } catch (e) {
+            console.error('Drawer visibility refresh failed:', e);
+        }
+    }
+
     console.log('Role-based UI applied. Allowed tabs:', allowedTabs);
 }
 

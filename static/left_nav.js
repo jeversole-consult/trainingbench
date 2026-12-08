@@ -12,20 +12,41 @@
     // Flat nav list. target='tab' → calls window.switchTab(id) on index.html,
     // or navigates to /static/index.html#id from the other pages.
     // target='page' → window.location.href = href.
+    //
+    // TB-US-112: `roles` lists the user types that should see each entry
+    // in the drawer. Omitting the field means visible to all authenticated
+    // roles. Filtering is applied by refreshNavItemVisibility(role), which
+    // script.js invokes from applyRoleBasedUI() once the user type is
+    // known. Entries with no role match are hidden via `display: none`.
     const NAV_ITEMS = [
-        { id: 'upload',        label: 'Upload',         icon: '📤', target: 'tab'  },
-        { id: 'scrape',        label: 'Scrape',         icon: '🕸️', target: 'tab'  },
-        { id: 'chat',          label: 'Chat',           icon: '💬', target: 'tab'  },
-        { id: 'powersearch',   label: 'PowerSearch',    icon: '⚡', target: 'tab'  },
-        { id: 'compare',       label: 'Compare',        icon: '⚖️', target: 'tab'  },
-        { id: 'search',        label: 'Search',         icon: '🔍', target: 'tab'  },
-        { id: 'manage',        label: 'Documents',      icon: '📑', target: 'tab'  },
-        { id: 'history',       label: 'Query History',  icon: '🕘', target: 'tab'  },
-        { id: 'databases',     label: 'Databases',      icon: '🗄️', target: 'tab'  },
-        { id: 'training_sets', label: 'Training Sets',  icon: '🎓', target: 'page', href: '/static/training_sets.html' },
-        { id: 'training_runs', label: 'Training Runs',  icon: '🏃', target: 'page', href: '/static/training_runs.html' },
-        { id: 'experiments',   label: 'Experiments',    icon: '🧪', target: 'page', href: '/static/experiments.html' },
+        { id: 'upload',        label: 'Upload',         icon: '📤', target: 'tab', roles: ['super'] },
+        { id: 'scrape',        label: 'Scrape',         icon: '🕸️', target: 'tab', roles: ['super'] },
+        { id: 'chat',          label: 'Chat',           icon: '💬', target: 'tab', roles: ['super', 'training', 'chat'] },
+        { id: 'powersearch',   label: 'PowerSearch',    icon: '⚡', target: 'tab', roles: ['super'] },
+        { id: 'compare',       label: 'Compare',        icon: '⚖️', target: 'tab', roles: ['super'] },
+        { id: 'search',        label: 'Search',         icon: '🔍', target: 'tab', roles: ['super'] },
+        { id: 'manage',        label: 'Documents',      icon: '📑', target: 'tab', roles: ['super'] },
+        { id: 'history',       label: 'Query History',  icon: '🕘', target: 'tab', roles: ['super', 'training'] },
+        { id: 'databases',     label: 'Databases',      icon: '🗄️', target: 'tab', roles: ['super'] },
+        { id: 'training_sets', label: 'Training Sets',  icon: '🎓', target: 'page', href: '/static/training_sets.html', roles: ['super'] },
+        { id: 'training_runs', label: 'Training Runs',  icon: '🏃', target: 'page', href: '/static/training_runs.html', roles: ['super'] },
+        { id: 'experiments',   label: 'Experiments',    icon: '🧪', target: 'page', href: '/static/experiments.html', roles: ['super'] },
     ];
+
+    // TB-US-112: hide nav items whose roles list doesn't include the
+    // current user type. Called from script.js's applyRoleBasedUI after
+    // auth completes. Backend permission checks remain authoritative;
+    // this is purely a drawer-affordance filter.
+    function refreshNavItemVisibility(userType) {
+        if (!userType) return;
+        document.querySelectorAll('.tb-nav-item').forEach(el => {
+            const id = el.getAttribute('data-id');
+            const item = NAV_ITEMS.find(i => i.id === id);
+            if (!item) return;
+            const allowed = !item.roles || item.roles.includes(userType);
+            el.style.display = allowed ? '' : 'none';
+        });
+    }
 
     function detectCurrentPage() {
         const path = window.location.pathname;
@@ -490,6 +511,9 @@
     // Expose for script.js integration: when switchTab is called elsewhere,
     // this lets index.html keep the drawer's active indicator in sync.
     window.__tbNavRefreshActive = refreshActive;
+    // TB-US-112: expose drawer-level role-visibility filter so script.js
+    // can call it from applyRoleBasedUI once the user type is known.
+    window.__tbNavRefreshVisibility = refreshNavItemVisibility;
     // TB-US-045 Tweak 7: expose closeNav for in-drawer close button.
     window.__tbNavClose = closeNav;
     // TB-US-045 Tweak 8: wrapper that calls each page's logout() definition.
