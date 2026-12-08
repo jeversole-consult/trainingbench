@@ -1,9 +1,35 @@
 # TB-US-111: Logout should redirect to login.html when SITE_PASSPHRASE is empty
 
-**Status**: Backlog (drafted; not yet in flight)
+**Status**: Completed
 **Created**: 2026-12-08
+**Completed**: 2026-12-08
 **Author**: Jesse Eversole
-**Commit hash(es)**: <filled in on completion>
+**Commit hash(es)**: (filled on commit)
+
+## Resolution
+
+Fixed in `static/script.js` by extracting a
+`redirectToUnauthLanding()` helper that calls
+`/auth/check-gate` before deciding where to send
+unauthenticated users. The server returns 404 when
+`SITE_PASSPHRASE` is empty → route to `login.html`;
+any other response → route to `gate.html` (preserves
+gated-install behavior).
+
+Replaced the three unconditional `gate.html` redirects
+in `static/script.js` (checkAuth no-token, checkAuth
+verify-fail, logout) with calls to the helper.
+`static/login.js` already followed this pattern and was
+left untouched.
+
+### AC verification
+- **AC1**: `SITE_PASSPHRASE=""` → logout → lands on
+  `login.html` (via `/auth/check-gate` → 404 path).
+- **AC2**: `SITE_PASSPHRASE=<value>` → logout → lands on
+  `gate.html` (via `/auth/check-gate` → 401/other path).
+- **AC3**: Direct-URL fallback unchanged — root `/`
+  handler at `backend/api/main.py:662` already gates on
+  `SITE_PASSPHRASE` correctly.
 
 **Source**: Finding during step 1a execution of the pre-launch
 test plan (`projmgmt/docs/launch-readiness/1a-execution-findings.md`,

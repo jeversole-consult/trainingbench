@@ -15,11 +15,28 @@ let pendingRatingRequired = false;
 // to be removed in place of the loading placeholder).
 let _msgIdCounter = 0;
 
+// TB-US-111: When SITE_PASSPHRASE is empty the gate is disabled; routing
+// unauthenticated users to gate.html strands them on a passphrase prompt
+// they cannot satisfy. Ask the server (/auth/check-gate returns 404 when
+// the gate is off) and route accordingly.
+async function redirectToUnauthLanding() {
+    try {
+        const response = await fetch(`${API_BASE}/auth/check-gate`);
+        if (response.status === 404) {
+            window.location.href = '/static/login.html';
+            return;
+        }
+    } catch (error) {
+        console.error('Gate check failed; assuming gate enabled:', error);
+    }
+    window.location.href = '/static/gate.html';
+}
+
 // Check authentication on load
 async function checkAuth() {
     const token = sessionStorage.getItem('session_token');
     if (!token) {
-        window.location.href = '/static/gate.html';
+        await redirectToUnauthLanding();
         return false;
     }
 
@@ -33,7 +50,7 @@ async function checkAuth() {
         if (!response.ok) {
             sessionStorage.removeItem('session_token');
             localStorage.removeItem('gate_token');
-            window.location.href = '/static/gate.html';
+            await redirectToUnauthLanding();
             return false;
         }
 
@@ -87,8 +104,7 @@ async function logout() {
     localStorage.removeItem('training_session_count');
     localStorage.removeItem('completed_training_sessions');
 
-    // Redirect to passphrase page
-    window.location.href = '/static/gate.html';
+    await redirectToUnauthLanding();
 }
 
 // Apply role-based UI rendering
