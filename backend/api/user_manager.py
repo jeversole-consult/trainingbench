@@ -181,7 +181,7 @@ class UserManager:
                 if must_change:
                     banner = (
                         "\n" + "=" * 60 + "\n"
-                        "TB-US-049 FIRST-RUN ADMIN CREDENTIALS\n"
+                        "FIRST-RUN ADMIN CREDENTIALS\n"
                         + "=" * 60 + "\n"
                         f"  username: {DEFAULT_ADMIN_USERNAME}\n"
                         f"  password: {generated_password}\n"

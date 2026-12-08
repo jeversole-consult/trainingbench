@@ -1,9 +1,44 @@
 # TB-US-115: Scrub internal story IDs (TB-US-NNN) from end-user-facing surfaces
 
-**Status**: Backlog (drafted; not yet in flight)
+**Status**: Completed
 **Created**: 2026-12-08
+**Completed**: 2026-12-08
 **Author**: Jesse Eversole
-**Commit hash(es)**: <filled in on completion>
+**Commit hash(es)**: (filled on commit)
+
+## Resolution
+
+Scrubbed end-user-facing TB-US-NNN references:
+
+- `backend/api/user_manager.py:184` — banner header
+  changed from `"TB-US-049 FIRST-RUN ADMIN CREDENTIALS"`
+  to `"FIRST-RUN ADMIN CREDENTIALS"`.
+- `README.md:46-47` — dropped "*(ships with TB-US-057
+  Phase C)*" parenthetical from math-example doc link.
+- `INSTALL.md:92-94` — rewrote "Required for TB-US-057
+  Phase B's Stage 2 (adapter) measurement" as
+  "Required for adapter training and the full 3-stage
+  measurement workflow".
+- `INSTALL.md:273-274` — dropped "see TB-US-001 and the"
+  → "see the training pipeline at `training/math/`".
+- `INSTALL.md:441` — dropped "(TB-US-064)" from the
+  "One run at a time by design" troubleshooting cell.
+- `INSTALL.md:442` — dropped "TB-US-065 " prefix from
+  "startup reconciliation" explanation.
+
+Code comments in `backend/api/user_manager.py` (and
+elsewhere) that reference TB-US-NNN for maintainer
+context are UNTOUCHED per the story's Not-in-scope rule.
+
+### AC verification
+- **AC1**: `grep "TB-US-049 FIRST-RUN" backend/api/user_manager.py`
+  returns zero matches; first-run banner text is clean.
+- **AC2**: `git grep "TB-US-" README.md INSTALL.md`
+  returns zero matches.
+- **AC3**: `docs/user-stories/*.md` untouched; code
+  comments with `TB-US-` prefix retained.
+- **AC4**: Commit messages and developer-facing surfaces
+  unaffected.
 
 **Source**: Finding during step 1a execution of the pre-launch
 test plan (`projmgmt/docs/launch-readiness/1a-execution-findings.md`,

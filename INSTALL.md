@@ -89,9 +89,8 @@ Not every TrainingBench install needs a GPU. Two paths:
 - **Track A — GPU-equipped install.** You can train adapters locally.
   Full workflow available: ingest documents, train PEFT adapters, run
   experiments comparing (prompt, RAG, LLM, adapter) combinations,
-  measure accuracy on your eval harness. **Required for TB-US-057
-  Phase B's Stage 2 (adapter) measurement and for any real
-  fine-tuning work.**
+  measure accuracy on your eval harness. **Required for adapter
+  training and the full 3-stage measurement workflow.**
 - **Track B — CPU-only install.** Everything except adapter training
   works. You can run inference against your base model (via Ollama
   or an HTTP LLM provider), load content into RAG indices, create and
@@ -270,8 +269,8 @@ ollama pull llama3.1:8b
 
 If you set `LLM_PROVIDER=peft` without a trained adapter, the backend
 will start but RAG queries return a "LLM not configured" fallback
-message. Training your first adapter is a separate task — see
-TB-US-001 and the training pipeline at `training/math/`.
+message. Training your first adapter is a separate task — see the
+training pipeline at `training/math/`.
 
 ---
 
@@ -438,8 +437,8 @@ under systemd.
 | Admin login fails + password set in .env | `.env` not loaded, or password mismatch | Confirm `DEFAULT_ADMIN_PASSWORD` in `.env` matches what you type. (`.env` must be in the project root and the backend must have been started from there.) |
 | Lost admin password entirely | `logs/first-run-admin.txt` deleted after first change; no recovery UI yet | Nuclear option: stop service, `rm users.db`, restart — new auto-generated admin, lose other user accounts. Future-proof: back up `users.db` after setting things up |
 | Smoke train hangs at "Loading base model" | First-time HuggingFace download | Wait — it is downloading approximately 16 GB |
-| Launch endpoint returns 409 Conflict | Another training run is still active | Visit Training Runs page, cancel the active run, retry. One run at a time by design (TB-US-064) |
-| Training run shows "failed" immediately with "TB restarted" | Service restarted while this run was active | Expected behavior — TB-US-065 startup reconciliation marks orphaned subprocesses as failed. Launch a new run |
+| Launch endpoint returns 409 Conflict | Another training run is still active | Visit Training Runs page, cancel the active run, retry. One run at a time by design |
+| Training run shows "failed" immediately with "TB restarted" | Service restarted while this run was active | Expected behavior — startup reconciliation marks orphaned subprocesses as failed. Launch a new run |
 | math-example agent not visible in drawer selector | Seeder didn't run, or operator deleted it | Check startup log for `[seeder] {seeded: True...}`. If `seeded: False, reason: "missing artifacts"`, verify `rag-seeds/math-example-v1/`, `training-sets/math-example-v1.jsonl`, `backend/harnesses/data/math_eval_200.jsonl` all exist |
 
 ---

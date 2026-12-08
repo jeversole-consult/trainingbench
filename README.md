@@ -43,8 +43,8 @@ RAG, and a system prompt — all pre-configured. Run three experiments
 accuracy on a 200-question hold-out eval. The code and the measurements
 teach the workflow.
 
-See [`docs/math-example/README.md`](docs/math-example/README.md) *(ships
-with TB-US-057 Phase C)* for the staged-progression narrative.
+See [`docs/math-example/README.md`](docs/math-example/README.md) for the
+staged-progression narrative.
 
 ## Install
 
