@@ -2382,7 +2382,7 @@ function disableTrainingInput() {
 
     if (questionInput) {
         questionInput.disabled = true;
-        questionInput.placeholder = 'Start a training session above to begin entering prompts...';
+        questionInput.placeholder = 'Ask a question';
     }
     if (voiceBtn) {
         voiceBtn.disabled = true;

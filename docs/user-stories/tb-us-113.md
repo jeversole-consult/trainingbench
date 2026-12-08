@@ -1,9 +1,35 @@
 # TB-US-113: Chat input placeholder should read "Ask a question"
 
-**Status**: Backlog (drafted; not yet in flight)
+**Status**: Completed
 **Created**: 2026-12-08
+**Completed**: 2026-12-08
 **Author**: Jesse Eversole
-**Commit hash(es)**: <filled in on completion>
+**Commit hash(es)**: (filled on commit)
+
+## Resolution
+
+Two sites carried the old "Start a training session above..."
+copy; both replaced with "Ask a question":
+
+- `static/index.html:420` — HTML initial placeholder
+  (visible briefly on page-load before role-UI applies).
+- `static/script.js:2385` — `disableTrainingInput()`
+  override (what a training-mode user with no active
+  session actually sees — the operator's reported case).
+
+Context-specific overrides left as-is:
+- `static/script.js:267` — super/chat enable placeholder
+  ("Ask a question about the active database...").
+- `static/script.js:2367` — training-active placeholder
+  ("Ask a question about the scraped content...").
+
+### AC verification
+- **AC1**: Fresh page load shows "Ask a question" as the
+  placeholder before role-UI applies; training user with
+  no active session also sees "Ask a question" (no longer
+  "Start a training session above...").
+- **AC2**: Super/chat enable-path placeholder unchanged;
+  training-active enable-path placeholder unchanged.
 
 **Source**: Finding during step 1a execution of the pre-launch
 test plan (`projmgmt/docs/launch-readiness/1a-execution-findings.md`,
