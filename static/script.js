@@ -269,7 +269,7 @@ function applyRoleBasedUI() {
         const qi = document.getElementById('question-input');
         if (qi) {
             qi.disabled = false;
-            qi.placeholder = 'Ask a question about the active database...';
+            qi.placeholder = 'Ask a question';
         }
         const askBtn = document.getElementById('ask-btn');
         if (askBtn) askBtn.disabled = false;
@@ -2376,7 +2376,7 @@ function enableTrainingInput() {
 
     if (questionInput) {
         questionInput.disabled = false;
-        questionInput.placeholder = 'Ask a question about the scraped content...';
+        questionInput.placeholder = 'Ask a question';
     }
     if (voiceBtn) {
         voiceBtn.disabled = false;

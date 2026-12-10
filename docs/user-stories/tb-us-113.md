@@ -2,9 +2,38 @@
 
 **Status**: Completed
 **Created**: 2026-12-08
-**Completed**: 2026-12-08
+**Completed**: 2026-12-08 (initial); 2026-12-10 (expanded scope)
 **Author**: Jesse Eversole
 **Commit hash(es)**: (filled on commit)
+
+## Amendment (2026-12-10)
+
+Initial fix scoped to two placeholder sites only, leaving
+the role-UI enable-path placeholders alone as "valid
+workflow guidance." Operator correction during clean-test
+re-execution:
+
+> "the text in the chat window still display 'Ask a
+> question about the active database'. It is about the
+> current agent that you are asking a question, the
+> database is a part of that, but not the primary part."
+
+The agent is the primary surface; the database is a
+component of an agent. The placeholder shouldn't reference
+internal components. Expanded scope to all four placeholder
+sites in the codebase — all now read `Ask a question`:
+
+- `static/index.html:420` (fixed in initial)
+- `static/script.js` `disableTrainingInput()` (fixed in initial)
+- `static/script.js:267` super/chat enable path
+  (was "Ask a question about the active database..."; now
+  "Ask a question")
+- `static/script.js` `enableTrainingInput()`
+  (was "Ask a question about the scraped content..."; now
+  "Ask a question")
+
+Bumped `script.js?v=` from 20261210a to 20261210b to
+cache-bust the frontend without a hard-reload.
 
 ## Resolution
 
