@@ -17,12 +17,17 @@ let _msgIdCounter = 0;
 
 // TB-US-111: When SITE_PASSPHRASE is empty the gate is disabled; routing
 // unauthenticated users to gate.html strands them on a passphrase prompt
-// they cannot satisfy. Ask the server (/auth/check-gate returns 404 when
-// the gate is off) and route accordingly.
+// they cannot satisfy. Ask /auth/check-gate (sending any existing gate
+// token). 200 means either "gate disabled" or "gate token still valid"
+// — both cases should land on login.html. 401 / network-fail means gate
+// is required but we're not authorized; fall through to gate.html.
 async function redirectToUnauthLanding() {
     try {
-        const response = await fetch(`${API_BASE}/auth/check-gate`);
-        if (response.status === 404) {
+        const gateToken = localStorage.getItem('gate_token');
+        const response = await fetch(`${API_BASE}/auth/check-gate`, {
+            headers: gateToken ? { 'X-Gate-Token': gateToken } : {}
+        });
+        if (response.ok) {
             window.location.href = '/static/login.html';
             return;
         }

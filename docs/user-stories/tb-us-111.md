@@ -2,9 +2,40 @@
 
 **Status**: Completed
 **Created**: 2026-12-08
-**Completed**: 2026-12-08
+**Completed**: 2026-12-08 (initial, incorrect); 2026-12-10 (corrected)
 **Author**: Jesse Eversole
 **Commit hash(es)**: (filled on commit)
+
+## Amendment (2026-12-10)
+
+Initial fix (`1749d34`) had a bug: the helper checked
+`response.status === 404` to detect "gate disabled," but
+the backend's `/auth/check-gate` endpoint actually returns
+**200** with `{"valid": true}` when `SITE_PASSPHRASE` is
+unset (not 404). So the condition never matched and the
+helper fell through to `gate.html` — same behavior as the
+pre-fix code.
+
+Discovered during clean-test re-execution on JEC-NUC-1
+(2026-12-10): operator logged in as admin, logged out,
+landed on gate.html again.
+
+Corrected fix: check `response.ok` instead of
+`response.status === 404`. A 200 response from
+`/auth/check-gate` means either "gate disabled" **or**
+"gate enabled + gate token already valid" — both cases
+should route to login.html (don't re-prompt for a
+passphrase the user has already satisfied). Only 401 or
+network failure routes to gate.html. Also includes the
+`X-Gate-Token` header so gate-enabled installs with a
+valid token hit the 200 path instead of 401.
+
+Bumped `?v=` on the `script.js` tag in
+`static/index.html` and `static/training_sets.html`
+from `20261106a` to `20261210a` so browsers cache-bust
+the stale script without a hard-reload (per the
+"TB is an application, not a website" principle — don't
+make the operator hard-reload).
 
 ## Resolution
 
