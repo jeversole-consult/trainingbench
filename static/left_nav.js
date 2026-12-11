@@ -257,11 +257,11 @@
             }
         });
 
-        // Restore persisted state (default: closed on first visit)
-        const persisted = localStorage.getItem(NAV_STORAGE_KEY);
-        if (persisted === 'true') {
-            openNav({ persist: false });
-        }
+        // TB-US-121: drawer always starts closed on page load. The
+        // previous restore-from-localStorage behavior caused the
+        // drawer to open on every login if the user had ever opened
+        // it in a prior session — operator feedback called that
+        // clunky. Hamburger button is the only way to open now.
 
         // TB-US-048: load the agent-selector list on drawer injection.
         refreshAgentSelector();
