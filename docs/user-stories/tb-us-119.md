@@ -42,25 +42,40 @@
   re-populated by checkAuth before renderWelcomeBanner
   runs).
 
-## Related finding (not in scope; follow-up candidate)
+## Related finding (correction, 2026-12-11)
 
-Discovered while auditing surfaces: backend routes for
-super-only pages are not role-gated on the server side.
+Earlier I flagged backend routes for super-only pages as
+"not role-gated on the server side" and suggested a
+follow-up TB-US-120. Follow-up investigation showed the
+finding was overstated:
 
-- `backend/api/main.py:4565` — `/static/training_sets.html`
-  gates on `SITE_PASSPHRASE` but NOT on user role. A
-  chat user who hits the URL directly gets the page.
-- `/static/training_runs.html` and
-  `/static/experiments.html` have no explicit route
-  handler at all — served via StaticFiles mount; no
-  role check possible there.
+- `experiments.html` (line 267), `training_runs.html`
+  (line 784), and `training_sets.html` (line 1702) each
+  carry a client-side role gate that fires on
+  `DOMContentLoaded` — invalid role → alert + redirect to
+  `/static/index.html`.
+- Backend data endpoints are already role-gated, so no
+  data exposure.
 
-Impact: the drawer gating (TB-US-112) prevents accidental
-clicks, but a chat user with the URL can still load the
-super-only HTML. Backend permission checks on the data
-endpoints (CRUD on training sets, runs, experiments) are
-still enforced, so data is not exposed — only the UI
-chrome is. Still a real leak and warrants its own story.
+Net: a wrong-role user hitting the URL directly sees a
+brief page flash then redirect. UI chrome is not
+server-side gated (session token is in sessionStorage
+rather than an httponly cookie, so the backend can't
+check it on a plain HTML GET), but the practical UX is
+correct.
+
+Full server-side gating would require moving the session
+token to a cookie — an auth-model refactor beyond the
+scope of this story. Not filed as TB-US-120 per operator
+decision (2026-12-11): the client-side gating is enough
+for launch.
+
+### Side-finding resolved
+
+TB-US-112's drawer role-mapping for `training_sets` was
+wrong (listed super-only, should be super+training per
+the page's own client-side gate). Fixed as an amendment
+to TB-US-112 in the same commit as this note.
 
 **Source**: Operator finding during clean-test on 2026-12-10:
 

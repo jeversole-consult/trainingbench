@@ -28,7 +28,7 @@
         { id: 'manage',        label: 'Documents',      icon: '📑', target: 'tab', roles: ['super'] },
         { id: 'history',       label: 'Query History',  icon: '🕘', target: 'tab', roles: ['super', 'training'] },
         { id: 'databases',     label: 'Databases',      icon: '🗄️', target: 'tab', roles: ['super'] },
-        { id: 'training_sets', label: 'Training Sets',  icon: '🎓', target: 'page', href: '/static/training_sets.html', roles: ['super'] },
+        { id: 'training_sets', label: 'Training Sets',  icon: '🎓', target: 'page', href: '/static/training_sets.html', roles: ['super', 'training'] },
         { id: 'training_runs', label: 'Training Runs',  icon: '🏃', target: 'page', href: '/static/training_runs.html', roles: ['super'] },
         { id: 'experiments',   label: 'Experiments',    icon: '🧪', target: 'page', href: '/static/experiments.html', roles: ['super'] },
     ];

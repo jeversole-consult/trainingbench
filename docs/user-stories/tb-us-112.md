@@ -2,9 +2,26 @@
 
 **Status**: Completed
 **Created**: 2026-12-08
-**Completed**: 2026-12-08
+**Completed**: 2026-12-08 (initial); 2026-12-11 (role-mapping correction)
 **Author**: Jesse Eversole
 **Commit hash(es)**: (filled on commit)
+
+## Amendment (2026-12-11)
+
+Initial role mapping classified `training_sets` as
+super-only. Audit of the per-page client-side role gates
+during TB-US-119 work revealed `static/training_sets.html`
+at line 1702 allows **both** `super` and `training` roles
+on the page itself — training users need access to
+training_sets as part of their legitimate workspace.
+
+Corrected drawer entry in `static/left_nav.js`:
+`training_sets` → `['super', 'training']`. `training_runs`
+and `experiments` remain super-only (correct per their
+own page-level gates).
+
+Bumped `left_nav.js?v=` from 20261210c to 20261211a across
+all four pages that load it.
 
 ## Resolution
 
