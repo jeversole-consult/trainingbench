@@ -419,10 +419,16 @@
                 return `<div class="tb-agent-dd-item" data-name="${escapeAttr(a.name)}" role="button" tabindex="0" style="${style}" onmouseenter="this.style.background='rgba(0,0,0,0.04)'" onmouseleave="this.style.background='${isCurrent ? 'rgba(204, 120, 92, 0.1)' : ''}'">${check}<span style="font-family: monospace; font-size: 0.9em;">${escapeHtml(a.name)}</span>${a.display_name && a.display_name !== a.name ? ` <span style="color: #999; font-size: 0.85em;">— ${escapeHtml(a.display_name)}</span>` : ''}</div>`;
             }).join('');
 
-            const manageHtml = `
+            // TB-US-119: "Manage agents" is super-only. Hide the
+            // link for chat/training roles; the agent-list items
+            // above remain visible so users can still switch among
+            // existing agents.
+            const isSuper = typeof currentUser !== 'undefined'
+                && currentUser && currentUser.user_type === 'super';
+            const manageHtml = isSuper ? `
 <div style="border-top: 1px solid #E0E0E0; padding: 8px 12px; font-size: 0.85em;">
     <a href="#" onclick="event.preventDefault(); window.__tbAgentOpenMgmt();" style="color: #CC785C; text-decoration: none;">Manage agents →</a>
-</div>`;
+</div>` : '';
 
             dropdown.innerHTML = itemsHtml + manageHtml;
 

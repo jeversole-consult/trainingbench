@@ -1102,6 +1102,16 @@ async function renderWelcomeBanner() {
     const btn = document.getElementById('show-welcome-btn');
     if (!el) return;
 
+    // TB-US-119: welcome banner is operator-facing onboarding — its
+    // CTAs (Create agent, read docs) target capabilities only super
+    // users have. Non-super roles are end-users of a configured
+    // product; they should not see the banner at all.
+    if (currentUser.user_type !== 'super') {
+        el.style.display = 'none';
+        if (btn) btn.style.display = 'none';
+        return;
+    }
+
     // If dismissed, hide the banner and offer "Show welcome" chip.
     if (currentUser.welcome_banner_dismissed) {
         el.style.display = 'none';
