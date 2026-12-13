@@ -2,9 +2,35 @@
 
 **Status**: Completed
 **Created**: 2026-12-10
-**Completed**: 2026-12-10
+**Completed**: 2026-12-10 (initial); 2026-12-13 (host-bind correction)
 **Author**: Jesse Eversole
 **Commit hash(es)**: (filled on commit)
+
+## Amendment (2026-12-13)
+
+Initial WSL2 doc stated `--host 0.0.0.0` is "required" and
+that `127.0.0.1` would be unreachable from the Windows
+browser. Operator correction during clean-test restart:
+
+> "the last time i restarted i used this line
+> venv/bin/python -m uvicorn backend.api.main:app --host
+> 127.0.0.1 --port 8005"
+
+Modern WSL2 (Windows 11 with mirrored-mode networking)
+shares the loopback between the distro and the host, so
+`127.0.0.1` IS reachable from the Windows browser via
+`http://localhost:8005`. The `install.sh` completion
+message already recommends `127.0.0.1`.
+
+Patched `docs/install-on-windows-wsl2.md`:
+- WSL2-specific notes section now names `127.0.0.1` as
+  the recommended bind (loopback-only, safer) and
+  `0.0.0.0` as a fallback for older WSL2 or non-mirrored
+  installs.
+- Troubleshooting-table row for "Windows browser can't
+  reach localhost" now describes the older-WSL2 /
+  non-mirrored scenario rather than implying every
+  WSL2 install needs 0.0.0.0.
 
 ## Resolution
 

@@ -115,16 +115,20 @@ Everything from here is identical to a native Linux install. Open
 
 ## WSL2-specific notes while following INSTALL.md
 
-- **`--host 0.0.0.0` is required.** INSTALL.md Step 6 starts the
-  backend with `--host 0.0.0.0`. Keep that flag. Without it (e.g.
-  the common `--host 127.0.0.1`), your Windows browser cannot reach
-  the service — it only responds to requests from inside the WSL2
-  distro.
+- **`--host 127.0.0.1` is the recommended bind.** Modern WSL2
+  (Windows 11 with mirrored-mode networking) shares localhost
+  between WSL2 and Windows, so a backend bound to `127.0.0.1`
+  inside WSL2 is reachable from your Windows browser at
+  `http://localhost:8005` without exposing the service beyond
+  the loopback. `install.sh`'s completion message points you at
+  this form.
 
-- **Port forwarding is automatic.** Recent WSL2 forwards localhost
-  ports from WSL2 to Windows. You open `http://localhost:8005`
-  in the Windows browser and it reaches the uvicorn process inside
-  WSL2.
+- **`--host 0.0.0.0` fallback.** On older WSL2 or installs
+  without mirrored networking, `127.0.0.1` may not be reachable
+  from the Windows side. If `http://localhost:8005` can't
+  connect, restart with `--host 0.0.0.0` instead. This binds to
+  all interfaces, including the WSL2-to-Windows bridge, at the
+  cost of exposing the service beyond localhost.
 
 - **GPU passthrough (Track A users only).** If your Windows host
   has an NVIDIA GPU and you want Track A (adapter training) inside
@@ -145,7 +149,7 @@ Most WSL2-specific issues fall into three buckets:
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Windows browser can't reach `localhost:8005` | uvicorn bound to `127.0.0.1` instead of `0.0.0.0` | Restart uvicorn with `--host 0.0.0.0` |
+| Windows browser can't reach `localhost:8005` | Older WSL2 without mirrored networking; `127.0.0.1` bind not reachable from Windows | Restart uvicorn with `--host 0.0.0.0` |
 | `pip install` is painfully slow | Install directory is on `/mnt/c/...` | Move install into WSL2 filesystem (`~/trainingbench`) |
 | `wsl` command not recognized on Windows | WSL feature not enabled | Rerun `wsl --install` from an admin PowerShell |
 | Ubuntu shell closes immediately on first launch | Distro install incomplete | `wsl --unregister Ubuntu-24.04` then `wsl --install -d Ubuntu-24.04` |
