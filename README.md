@@ -87,7 +87,7 @@ user-creation step needed before trying the shipped demo agent.
 
 ## License
 
-[Apache 2.0](LICENSE). © Eversole Learning, LLC.
+[Apache 2.0](LICENSE). Copyright 2026 Eversole Learning, LLC. All rights reserved.
 
 ## Contribute
 

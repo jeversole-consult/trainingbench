@@ -17,10 +17,15 @@ Pre-launch scheme (current):
   starts fresh here.
 """
 
-__version__ = "0.0.0"
-__version_info__ = (0, 0, 0)
-__build_date__ = "2026-12-11"
+__version__ = "0.0.1"
+__version_info__ = (0, 0, 1)
+__build_date__ = "2026-12-13"
 __description__ = "Pre-launch baseline for the TB-US-109..121 test cycle."
+
+# TB-US-123: single source of truth for the project copyright
+# notice. UI footers pull this via /version so there's one string
+# to update when the year or holder changes.
+__copyright__ = "Copyright 2026 Eversole Learning, LLC. All rights reserved."
 
 # Feature set at this version
 FEATURES = {
@@ -74,6 +79,7 @@ def get_version_info():
         "version": __version__,
         "build_date": __build_date__,
         "description": __description__,
+        "copyright": __copyright__,
         "features": FEATURES,
         "tech_stack": TECH_STACK
     }
