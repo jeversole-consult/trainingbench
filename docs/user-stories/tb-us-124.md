@@ -17,42 +17,46 @@ appeared in prose that would ship to the public repo.
 As the TrainingBench maintainer about to publish to the
 public `eversole-learning` repo, I need the working tree
 to pass the `.scrub-targets` pre-flight check — no bare
-`jeversole`, no `stalite`, no `/home/jeversole` leaking
-through. Recent pre-launch work added four such
-references that the publish script correctly flagged.
+operator username, no prior-engagement name, no absolute
+operator home path leaking through. Recent pre-launch
+work added four such references that the publish script
+correctly flagged.
 
 ## Background
 
 `.scrub-targets` holds POSIX regex patterns that must
 not appear in any tracked file in the published orphan
-branch. Patterns include `\bstalite[0-9]*\b` (prior
-customer engagement) and `\bjeversole\b[^-]` (bare
-operator username; preserves `jeversole-consult` which
-is a legitimate pre-transfer attribution).
+branch. Two patterns are relevant here: one catches the
+prior customer-engagement name; the other catches the
+operator's bare username while preserving the legitimate
+`-consult` suffixed attribution.
 
-Four leaks from this session's commits:
+Four leaks from this session's commits (file:line
+pointers; actual strings redacted here to avoid
+re-triggering the same patterns):
 
-1. `docs/user-stories/tb-us-115.md:154` — "Precedent:
-   TB-US-106 scrub removed **stalite**/operator-local"
-2. `docs/install-on-windows-wsl2.md:35` — "typing
-   **`jeversole`** creates **`/home/jeversole`** as
-   your home directory"
+1. `docs/user-stories/tb-us-115.md:154` — Precedent note
+   mentioned the prior-engagement name and
+   "operator-local" references.
+2. `docs/install-on-windows-wsl2.md:35` — used the
+   operator's real username as the example username in
+   the WSL2 setup walkthrough.
 3. `docs/user-stories/tb-us-111.md:88` — captured shell
-   prompt `jeversole@JEC-NUC-1:~/eel-win/tb-test$`
+   prompt from the operator's terminal with real
+   username and hostname embedded.
 4. `docs/user-stories/tb-us-118.md:81` — operator's
-   verbatim quote referencing `/home/jeversole`
+   verbatim quote with absolute home path included.
 
 ## Scope
 
-- **R1**: TB-US-115 — replace "stalite/operator-local"
-  with "prior-engagement / operator-local" in the
-  Precedent note.
+- **R1**: TB-US-115 — replace the prior-engagement name
+  with "prior-engagement" in the Precedent note.
 - **R2**: install-on-windows-wsl2.md — replace the
-  `jeversole` example with a generic `yourname`.
+  operator-username example with a generic placeholder.
 - **R3**: TB-US-111 — sanitize the captured shell
   prompt to `user@host:~/project$`.
-- **R4**: TB-US-118 — redact the `/home/jeversole` in
-  the operator quote to `/home/<username>`. Preserves
+- **R4**: TB-US-118 — redact the operator-specific home
+  path in the quote to `/home/<username>`. Preserves
   the quote's narrative shape without leaking the
   actual path.
 - **R5**: Re-run `publish-redacted.sh --dry-run` to
