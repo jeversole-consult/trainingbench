@@ -2,9 +2,52 @@
 
 **Status**: Completed
 **Created**: 2026-12-14
-**Completed**: 2026-12-14
+**Completed**: 2026-12-14 (initial); 2026-12-14 (orientation amendment)
 **Author**: Jesse Eversole
 **Commit hash(es)**: (filled on commit)
+
+## Amendment (2026-12-14)
+
+Operator feedback on the initial draft:
+
+> "there should be a little bit more about how the user accounts
+> work. administrator access is one thing, but where things are
+> going to be installed and what impact does it have and where.
+> there is always something about the disk space required, but
+> some more up the stack should be exposed so someone like me
+> who is logged in their personal account, but is little more
+> than a novice with the mac os."
+
+Mac novices need more orientation up front — what admin access
+is actually used for, where things live, what their user
+account owns vs what Homebrew owns, and a practical disk-usage
+breakdown. Linux-first engineers also need the Mac quirks named
+(launchd vs systemd, `/opt/homebrew/` vs `/usr/local/`,
+`~/Library/` for app state).
+
+Patched `docs/install-on-mac.md`:
+- **Prerequisites** block rewritten: admin access now explains
+  *what* the password prompts are for (Xcode CLT, Homebrew
+  installer, possibly Ollama's first launch) and *when* they
+  stop (after those three, no more sudo).
+- **New "Where things land on your Mac"** section between
+  Prerequisites and Step 1. Breaks down:
+  - Home-directory footprint (TB project dir, `~/.ollama/`,
+    launchd plist, Homebrew cache).
+  - Homebrew install area (`/opt/homebrew/` on Apple Silicon,
+    with note about the `/usr/local/` legacy).
+  - What stays untouched (other users, system Python, /etc).
+  - A disk-footprint table with realistic numbers for each
+    component and a total (~13-18 GB).
+- **New "macOS vs Linux: practical differences"** section
+  immediately after. Names launchd vs systemd, prefix
+  differences, `~/Library/` vs `~/.config/`, case-insensitive
+  filesystem, GUI admin-password prompts.
+
+Narrative order now: what works / what doesn't → prerequisites
+→ where things land → macOS vs Linux → Step 1 onward. A
+reader can skim the orientation if they already know Mac dev
+tooling, or lean on it if they're new.
 
 ## Resolution
 

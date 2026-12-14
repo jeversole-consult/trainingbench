@@ -30,10 +30,114 @@ replaces them with Mac equivalents.
   are not validated.
 - **Apple Silicon** (M1 / M2 / M3 / M4). This guide does not
   cover Intel Macs; the PyTorch wheel story differs there.
-- **Administrator access** (first-time Homebrew install needs
-  `sudo`).
+- **A user account you want to install under.** Everything
+  outside the initial Homebrew setup runs as your normal user
+  — no need to create a separate "trainingbench" user. See
+  "Where things land" below for what ends up where.
+- **Administrator access, used sparingly.** You'll enter your
+  Mac password three times at most: once for Xcode Command Line
+  Tools, once for the Homebrew installer, and possibly once
+  during Ollama's first launch. After those, the install runs
+  without `sudo`. Admin access is not used to touch system
+  Python or system libraries.
 - **Internet connection** for Homebrew downloads, the Ollama
-  base model (~5 GB), and Python packages (several GB).
+  base model, and Python packages.
+
+---
+
+## Where things land on your Mac
+
+A plain-language map of what ends up where and who owns it.
+Useful if you're a Mac novice or a Linux-first engineer. Skip
+this section if you already know your way around Homebrew.
+
+### In your home directory (`/Users/<yourname>/`)
+
+Everything TB-related that you'll regularly touch lives here:
+
+- **The TB project directory** you'll create in Step 5 (for
+  example, `~/trainingbench` or `~/projects/trainingbench`).
+  Owned by you. Contains the git clone, the Python virtualenv
+  (inside `./venv/`), the `.env` config, `users.db`, and TB's
+  runtime data. Roughly 5-10 GB once the venv is populated
+  with PyTorch and friends.
+- **`~/.ollama/models/`** — the base model pulled in Step 4.
+  `llama3.1:8b` is about 5 GB. Each additional model you pull
+  adds similar weight. This is usually the biggest disk draw.
+- **`~/Library/LaunchAgents/homebrew.mxcl.ollama.plist`** —
+  macOS's auto-start config for the Ollama service. Created
+  by `brew services start ollama` in Step 4. Means Ollama
+  starts automatically when you log in.
+- **`~/Library/Caches/Homebrew/`** — cached brew downloads.
+  Reclaimable with `brew cleanup`.
+
+### In Homebrew's install area (`/opt/homebrew/` on Apple Silicon)
+
+Homebrew owns this directory after the initial install. You
+don't normally interact with it directly; `brew` commands
+manage it on your behalf.
+
+- `/opt/homebrew/bin/python3`, `/opt/homebrew/bin/git`,
+  `/opt/homebrew/bin/ollama`, etc. — the binaries you'll
+  invoke from your shell.
+- `/opt/homebrew/Cellar/<formula>/<version>/` — the actual
+  installed packages. `python@3.13` is roughly 100 MB,
+  `tesseract` and `poppler` are smaller, `ollama` is around
+  200 MB.
+
+On Apple Silicon, Homebrew lives in `/opt/homebrew/`. If
+you've seen `/usr/local/` referenced in older Mac guides —
+that was Intel-Mac Homebrew's prefix. Apple Silicon moved it
+to `/opt/homebrew/` so Apple's own `/usr/local/` stays
+pristine.
+
+### What's untouched
+
+- **Other user accounts on this Mac.** All install state is
+  under your user or under Homebrew's own directory.
+- **The system Python at `/usr/bin/python3`.** TB uses
+  Homebrew's Python inside a project-local venv; the system
+  Python never gets a `pip install`.
+- **System libraries, `/etc`, `/System`.** Mac apps don't
+  touch these, and TB follows the same convention.
+
+### Disk footprint, rough
+
+| Component | Size |
+|---|---|
+| Homebrew + formulae (python, tesseract, poppler, ollama) | ~2 GB |
+| TB clone | ~100 MB |
+| Python venv (torch, transformers, chromadb, …) | ~5-10 GB |
+| Ollama model (`llama3.1:8b`) | ~5 GB |
+| **Total realistic first-install** | **~13-18 GB** |
+
+Plan for **25 GB or more** if you want room for a second model
+or a second TB project directory later.
+
+---
+
+## macOS vs Linux: practical differences you'll notice
+
+If you're coming from Linux, these are the differences that
+actually show up during this install:
+
+- **Services are launchd, not systemd.** `brew services list`
+  is your `systemctl status`. `brew services start ollama`
+  is your `systemctl start`. There's no `/etc/systemd/`.
+- **Install prefix is `/opt/homebrew/` on Apple Silicon**, not
+  `/usr/local/`. Add `/opt/homebrew/bin` to your `PATH` ahead
+  of system paths (the Homebrew installer prints the exact
+  lines to add).
+- **User library data lives in `~/Library/`**, not
+  `~/.config/` or `~/.local/share/`. Ollama's launchd plist,
+  Homebrew's cache, and app-specific state all live there.
+- **Filesystem is case-insensitive by default.** Rarely
+  matters for Python, but it's worth knowing if you ever
+  create files that differ only in case.
+- **Admin password prompts are GUI, not terminal.** When
+  something needs `sudo` on Mac, you may get a modal dialog
+  (Touch ID or password) rather than a terminal password
+  prompt. Both work.
 
 ---
 
