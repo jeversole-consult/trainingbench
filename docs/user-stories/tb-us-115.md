@@ -151,8 +151,9 @@ user to read it ("copy the first-run-admin.txt credentials").
 
 - Finding reference: `projmgmt/docs/launch-readiness/1a-execution-findings.md`
   (2026-12-08 UI-4 entry + resolution)
-- Precedent: TB-US-106 scrub removed stalite/operator-local
-  references from the repo. This story is the smaller
-  user-ID-copy pass that TB-US-106 did not cover.
+- Precedent: TB-US-106 scrub removed prior-engagement /
+  operator-local references from the repo. This story is
+  the smaller user-ID-copy pass that TB-US-106 did not
+  cover.
 - Composes with TB-US-113 / TB-US-114 as the user-facing
   copy cleanup trio before launch.

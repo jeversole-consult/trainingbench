@@ -78,7 +78,7 @@ step 1a clean-test findings:
 > "ok let me get the sequence straight. for windows i first
 > install an ubuntu VM manually. this is a necessary
 > pre-step. this setup involves creating a user id say
-> /home/jeversole. under that directory i create a new
+> /home/<username>. under that directory i create a new
 > directory where i want the install to land. walk me
 > through what happens after that. this all needs to be
 > captured in detail"

@@ -85,7 +85,7 @@ have routed to `login.html`.
 
 Verified:
 ```
-jeversole@JEC-NUC-1:~/eel-win/tb-test$ grep -E "SITE_PASSPHRASE" .env
+user@host:~/project$ grep -E "SITE_PASSPHRASE" .env
 # SITE_PASSPHRASE=
 ```
 

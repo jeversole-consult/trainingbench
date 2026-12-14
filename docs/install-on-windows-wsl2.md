@@ -32,7 +32,7 @@ from the Start menu. On first run it will:
 2. Ask you to create a Linux username and password
 
 The username you pick becomes your Linux user. Example: typing
-`jeversole` creates `/home/jeversole` as your home directory. The
+`yourname` creates `/home/yourname` as your home directory. The
 password you set is for `sudo` inside WSL2 only — it is not synced
 to your Windows account.
 
