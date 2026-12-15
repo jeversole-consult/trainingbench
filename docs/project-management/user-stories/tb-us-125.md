@@ -2,9 +2,57 @@
 
 **Status**: Completed
 **Created**: 2026-12-14
-**Completed**: 2026-12-14 (initial); 2026-12-14 (orientation amendment)
+**Completed**: 2026-12-14 (initial); 2026-12-14 (orientation amendment); 2026-12-15 (Step 1 + 2 install-friction amendment)
 **Author**: Jesse Eversole
 **Commit hash(es)**: (filled on commit)
+
+## Amendment (2026-12-15)
+
+Operator hit two friction points walking the Mac doc on their
+MacBook during the dress-rehearsal install. Both were things
+the doc didn't prepare them for and both are common enough that
+the next Mac installer would likely hit them too.
+
+### Friction 1: xcode-select pointer broken
+
+`xcode-select -p` returned "unable to get active developer
+directory" even though `xcode-select` itself was present on
+the system. CLT was not actually installed on disk despite
+appearances. Recovery took four steps: `--reset` → check
+filesystem → fall back to `softwareupdate` → verify.
+
+Patched Step 1 of `docs/install/mac.md` with a new subsection
+"If `xcode-select -p` errors with 'unable to get active
+developer directory'" covering the four-step diagnostic +
+recovery path (reset, check filesystem, re-point via `-s` if
+files exist, `softwareupdate --list` fallback if not, manual
+.dmg from Apple Developer as last resort).
+
+### Friction 2: Homebrew post-install "Next steps" easy to miss
+
+Operator feedback:
+
+> "at the end of the brew install there are 3 commands listed
+> as next steps that need to be executed manually from the
+> CLI. the documentation needs to remind the installer not
+> to overlook these. they are required to get brew to run."
+
+The initial doc had a single parenthetical sentence about
+"two echo lines + eval" that was too easy to breeze past.
+
+Patched Step 2 with a bolded "⚠️ Do not skip the Next steps
+block" callout showing the three commands literally (with
+placeholder username) and explaining what breaks if they're
+skipped: `brew: command not found` on every subsequent
+command. Also added a recovery line (re-run the eval, confirm
+~/.zprofile).
+
+### Why both in one amendment
+
+Both are install-flow friction discovered during the same
+operator session walking the Mac doc. Grouping as one
+amendment keeps the TB-US-125 historical narrative tight —
+one dress-rehearsal pass surfaced these two gaps.
 
 ## Amendment (2026-12-14)
 

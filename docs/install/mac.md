@@ -163,6 +163,65 @@ git --version
 You should see a path like `/Library/Developer/CommandLineTools`
 and a git version.
 
+### If `xcode-select -p` errors with "unable to get active developer directory"
+
+The CLT pointer is broken. Common causes: you had the full Xcode
+IDE installed and uninstalled, or an earlier CLT install was
+interrupted, or the `xcode-select` tool is present but the CLT
+files it points at are missing.
+
+Diagnose and recover:
+
+```bash
+# Step A: try the simple reset.
+sudo xcode-select --reset
+xcode-select -p
+```
+
+If the error persists:
+
+```bash
+# Step B: check whether CLT is actually on disk.
+ls -d /Library/Developer/CommandLineTools
+```
+
+If **the directory exists**, point xcode-select at it explicitly:
+
+```bash
+sudo xcode-select -s /Library/Developer/CommandLineTools
+xcode-select -p
+git --version
+```
+
+If **the directory doesn't exist**, CLT needs to be installed
+fresh. Try the GUI installer first:
+
+```bash
+xcode-select --install
+```
+
+If that prints only a help banner (no dialog, no error), macOS
+may have stale package receipts claiming CLT is already
+installed. Use the `softwareupdate` CLI instead:
+
+```bash
+softwareupdate --list
+# Look for an entry titled "Command Line Tools for Xcode-<version>"
+sudo softwareupdate --install "Command Line Tools for Xcode-<version>"
+```
+
+As a last resort, download the CLT installer manually from
+Apple Developer: https://developer.apple.com/download/all/
+(requires a free Apple ID). Search "Command Line Tools for
+Xcode", download the latest `.dmg`, double-click to install.
+
+After any of these paths succeeds, verify once more:
+
+```bash
+xcode-select -p   # should print /Library/Developer/CommandLineTools
+git --version     # should print a git version
+```
+
 ---
 
 ## Step 2: Install Homebrew
@@ -174,16 +233,36 @@ Skip this step if `brew --version` already works.
 ```
 
 The installer prompts for your macOS password (sudo). On Apple
-Silicon, Homebrew installs into `/opt/homebrew`. The installer
-prints the shell commands needed to add brew to your `PATH` —
-copy and run those (they're usually two `echo` lines appended
-to `~/.zprofile`, followed by `eval` of `brew shellenv`).
+Silicon, Homebrew installs into `/opt/homebrew`.
 
-Verify:
+### ⚠️ Do not skip the "Next steps" block
+
+When the installer finishes, it prints a "Next steps:" section
+with **three commands you must run manually** to put `brew` on
+your `PATH`. They look like:
+
+```bash
+echo >> /Users/<yourname>/.zprofile
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/<yourname>/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```
+
+Copy the exact lines from your installer output (your username
+will be filled in) and run them. Without this step, `brew` is
+installed but your shell can't find it — every brew command
+afterward will fail with "command not found." This is the
+single easiest step to miss on a Mac install.
+
+Verify once the Next-steps commands have run:
 
 ```bash
 brew --version
 ```
+
+You should see a version number. If instead you get
+"command not found," the PATH update didn't take. Re-run the
+`eval` line and confirm your `~/.zprofile` contains the
+`brew shellenv` line.
 
 ---
 
