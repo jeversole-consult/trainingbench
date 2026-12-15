@@ -8,7 +8,7 @@
 
 ## Resolution
 
-- **`docs/project-management.md`** written. Structure
+- **`docs/project-management/methodology.md`** written. Structure
   follows the Scope outline: Why story-driven → story
   mechanics (file layout, structure template, numbering)
   → status lifecycle (four values, strict vocabulary,
@@ -19,7 +19,7 @@
   projmgmt) → honest tradeoffs section → finding-your-way
   tips (grep patterns for navigating stories).
 - **`README.md` Documentation list**: new bullet pointing
-  at `docs/project-management.md` with a one-line
+  at `docs/project-management/methodology.md` with a one-line
   description.
 - **`CONTRIBUTING.md` "How work actually happens here"**:
   rewritten the intro to defer to the methodology doc as
@@ -30,7 +30,7 @@
   publicly accessible).
 
 ### AC verification
-- **AC1**: `docs/project-management.md` explains
+- **AC1**: `docs/project-management/methodology.md` explains
   TB-US-NNN references, file locations, and story
   structure in the first three sections.
 - **AC2**: Status lifecycle section names the four
@@ -109,7 +109,7 @@ have to reverse-engineer it.
 
 ## Scope
 
-- **R1**: New doc `docs/project-management.md` that
+- **R1**: New doc `docs/project-management/methodology.md` that
   consolidates the methodology. Target audience: anyone
   reading the repo who sees a story reference and wants
   to know what it means and how the system works.
@@ -136,7 +136,7 @@ have to reverse-engineer it.
 ## Acceptance criteria
 
 - **AC1**: A reader with no prior context can read
-  `docs/project-management.md` and understand what a
+  `docs/project-management/methodology.md` and understand what a
   TB-US-NNN reference means, how to find the
   corresponding story file, and how the story file is
   structured.

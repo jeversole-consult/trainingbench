@@ -3,7 +3,7 @@
 This is a **prep guide for Windows users**. It walks through getting
 a WSL2 Ubuntu environment ready to run TrainingBench. Once you have
 the WSL2 shell sitting in a project directory, the main
-[INSTALL.md](../INSTALL.md) walkthrough takes over — WSL2 Ubuntu is
+[INSTALL.md](../../INSTALL.md) walkthrough takes over — WSL2 Ubuntu is
 just Ubuntu from TrainingBench's perspective.
 
 ---
@@ -101,7 +101,7 @@ continuing. Microsoft's docs cover the common fixes.
 ## Step 4: Continue with INSTALL.md
 
 Everything from here is identical to a native Linux install. Open
-[INSTALL.md](../INSTALL.md) and follow Steps 1 through 7:
+[INSTALL.md](../../INSTALL.md) and follow Steps 1 through 7:
 
 - **Step 1**: Install system binaries (`sudo apt install …`)
 - **Step 2**: Install Ollama + pull the base model

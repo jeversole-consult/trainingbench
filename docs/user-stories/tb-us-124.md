@@ -38,7 +38,7 @@ re-triggering the same patterns):
 1. `docs/user-stories/tb-us-115.md:154` — Precedent note
    mentioned the prior-engagement name and
    "operator-local" references.
-2. `docs/install-on-windows-wsl2.md:35` — used the
+2. `docs/install/windows-wsl2.md:35` — used the
    operator's real username as the example username in
    the WSL2 setup walkthrough.
 3. `docs/user-stories/tb-us-111.md:88` — captured shell
@@ -51,7 +51,7 @@ re-triggering the same patterns):
 
 - **R1**: TB-US-115 — replace the prior-engagement name
   with "prior-engagement" in the Precedent note.
-- **R2**: install-on-windows-wsl2.md — replace the
+- **R2**: install/windows-wsl2.md — replace the
   operator-username example with a generic placeholder.
 - **R3**: TB-US-111 — sanitize the captured shell
   prompt to `user@host:~/project$`.
@@ -70,7 +70,7 @@ re-triggering the same patterns):
 - **AC2**: Story-file narrative shape remains —
   resolutions, AC checks, design notes all still read.
   Only the specific operator-identifying tokens change.
-- **AC3**: `docs/install-on-windows-wsl2.md` reads
+- **AC3**: `docs/install/windows-wsl2.md` reads
   coherently with a generic username placeholder.
 
 ## Not in scope

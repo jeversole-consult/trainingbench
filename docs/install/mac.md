@@ -2,7 +2,7 @@
 
 This is a **prep guide for Mac users on Apple Silicon** (M1 / M2 /
 M3 / M4). It walks through getting a Mac environment ready to run
-TrainingBench, then hands off to the main [INSTALL.md](../INSTALL.md)
+TrainingBench, then hands off to the main [INSTALL.md](../../INSTALL.md)
 walkthrough starting at Step 3 (clone). Steps 1 and 2 of INSTALL.md
 assume Linux tooling (`apt`, `curl … | sh`); this prep guide
 replaces them with Mac equivalents.
@@ -251,7 +251,7 @@ You should see `llama3.1:8b` listed in the JSON response.
 ## Step 5: Continue with INSTALL.md
 
 Your Mac is now ready to run `./install.sh`. From here, follow
-[INSTALL.md](../INSTALL.md) starting at **Step 3: Clone
+[INSTALL.md](../../INSTALL.md) starting at **Step 3: Clone
 TrainingBench**:
 
 - **Step 3**: Clone TrainingBench into a project directory

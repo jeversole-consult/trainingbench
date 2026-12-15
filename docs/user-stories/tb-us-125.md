@@ -25,7 +25,7 @@ breakdown. Linux-first engineers also need the Mac quirks named
 (launchd vs systemd, `/opt/homebrew/` vs `/usr/local/`,
 `~/Library/` for app state).
 
-Patched `docs/install-on-mac.md`:
+Patched `docs/install/mac.md`:
 - **Prerequisites** block rewritten: admin access now explains
   *what* the password prompts are for (Xcode CLT, Homebrew
   installer, possibly Ollama's first launch) and *when* they
@@ -51,7 +51,7 @@ tooling, or lean on it if they're new.
 
 ## Resolution
 
-- **`docs/install-on-mac.md`** written as a short prologue
+- **`docs/install/mac.md`** written as a short prologue
   mirroring the WSL2 doc shape. Five numbered steps: Xcode CLT,
   Homebrew, brew-based prereqs, Ollama + model pull, hand-off
   to INSTALL.md Step 3 (clone). Mac-specific notes section
@@ -98,7 +98,7 @@ The Mac doc owns the Mac-equivalent of INSTALL.md Steps
 
 ## Background
 
-The WSL2 doc (`docs/install-on-windows-wsl2.md`, TB-US-118)
+The WSL2 doc (`docs/install/windows-wsl2.md`, TB-US-118)
 set the pattern: a short platform-specific prologue that
 installs the OS-equivalent prereqs and hands off to the
 main INSTALL.md. Mac needs the same treatment with
@@ -123,7 +123,7 @@ CLI instead of the Linux installer).
 
 ## Scope
 
-- **R1**: New doc `docs/install-on-mac.md` — short
+- **R1**: New doc `docs/install/mac.md` — short
   prologue covering macOS-specific prep.
 - **R2**: Content:
   - Prerequisites (macOS 13+ on Apple Silicon)
@@ -141,7 +141,7 @@ CLI instead of the Linux installer).
 
 ## Acceptance criteria
 
-- **AC1**: A reader following `docs/install-on-mac.md`
+- **AC1**: A reader following `docs/install/mac.md`
   Steps 1-5 on a stock Apple Silicon macOS install
   lands in a TB project directory ready to run
   `./install.sh`. From there INSTALL.md's Step 3
@@ -152,7 +152,7 @@ CLI instead of the Linux installer).
   Ollama-backed inference is a full workflow for Mac
   users.
 - **AC3**: INSTALL.md Supported-environment bullet
-  now says "macOS: see docs/install-on-mac.md"
+  now says "macOS: see docs/install/mac.md"
   instead of "not tested."
 - **AC4**: Scrub-targets pre-flight remains clean
   after this commit lands.

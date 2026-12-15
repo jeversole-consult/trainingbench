@@ -22,7 +22,7 @@ shares the loopback between the distro and the host, so
 `http://localhost:8005`. The `install.sh` completion
 message already recommends `127.0.0.1`.
 
-Patched `docs/install-on-windows-wsl2.md`:
+Patched `docs/install/windows-wsl2.md`:
 - WSL2-specific notes section now names `127.0.0.1` as
   the recommended bind (loopback-only, safer) and
   `0.0.0.0` as a fallback for older WSL2 or non-mirrored
@@ -34,7 +34,7 @@ Patched `docs/install-on-windows-wsl2.md`:
 
 ## Resolution
 
-- **`docs/install-on-windows-wsl2.md`** written as a short
+- **`docs/install/windows-wsl2.md`** written as a short
   prologue to INSTALL.md. Covers: WSL2 install on
   Windows (admin PowerShell `wsl --install`), Ubuntu
   user + project directory, optional network
@@ -57,11 +57,11 @@ Patched `docs/install-on-windows-wsl2.md`:
   the SSH detour.
 
 ### AC verification
-- **AC1**: `docs/install-on-windows-wsl2.md` Steps 1-3
+- **AC1**: `docs/install/windows-wsl2.md` Steps 1-3
   take a Windows user from stock Windows to a WSL2
   shell in a project dir; Step 4 hands off to
   INSTALL.md. No improvisation required.
-- **AC2**: `grep -i "ssh\|jeversole-consult" docs/install-on-windows-wsl2.md`
+- **AC2**: `grep -i "ssh\|jeversole-consult" docs/install/windows-wsl2.md`
   returns zero matches. Only `eversole-learning`
   clone URL appears.
 - **AC3**: INSTALL.md's Supported-environment OS bullet
@@ -129,7 +129,7 @@ operator concern, not a shipped-doc concern.
 
 ## Scope
 
-- **R1**: New doc `docs/install-on-windows-wsl2.md`
+- **R1**: New doc `docs/install/windows-wsl2.md`
   covering WSL2-specific prep. Launch-phase shape —
   HTTPS clone, public repo, no SSH prerequisite.
 - **R2**: Doc structure as a **prologue** to INSTALL.md,
@@ -154,7 +154,7 @@ operator concern, not a shipped-doc concern.
 ## Acceptance criteria
 
 - **AC1**: A Windows user can go from a stock Windows
-  machine through `docs/install-on-windows-wsl2.md`'s
+  machine through `docs/install/windows-wsl2.md`'s
   Steps 1-3, land in a WSL2 Ubuntu shell inside
   `~/<project-dir>`, then follow INSTALL.md linearly
   without additional improvisation.

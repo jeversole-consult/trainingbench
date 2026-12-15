@@ -53,10 +53,10 @@ This install path is documented and intended for:
 - **OS**: Linux. Debian/Ubuntu families are the documented example;
   other distros are expected to work with package-manager substitutions.
   **Windows users**: install Ubuntu via WSL2 first — see
-  [docs/install-on-windows-wsl2.md](docs/install-on-windows-wsl2.md)
+  [docs/install/windows-wsl2.md](docs/install/windows-wsl2.md)
   for the WSL2-specific prep, then return here.
   **Mac users (Apple Silicon)**: see
-  [docs/install-on-mac.md](docs/install-on-mac.md) for a
+  [docs/install/mac.md](docs/install/mac.md) for a
   Homebrew-based prep guide, then return to Step 3 (clone) here.
   Track B (Ollama inference) only — adapter training requires CUDA.
 - **Host**: bare metal or virtual machine.
@@ -80,7 +80,7 @@ This install path is documented and intended for:
 What has **not** been tested as of v0.1:
 
 - macOS on Intel. Apple Silicon has a prep guide
-  ([docs/install-on-mac.md](docs/install-on-mac.md)), Intel does not.
+  ([docs/install/mac.md](docs/install/mac.md)), Intel does not.
 - Windows direct (non-WSL2). Use WSL2.
 - AMD or Intel GPUs. The PEFT/QLoRA paths assume NVIDIA CUDA.
 - Multi-GPU configurations. v0.1 targets a single GPU.

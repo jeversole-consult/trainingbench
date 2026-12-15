@@ -24,7 +24,7 @@ this shape.
 ## How work actually happens here
 
 Full methodology lives in
-**[`docs/project-management.md`](docs/project-management.md)** —
+**[`docs/project-management/methodology.md`](docs/project-management/methodology.md)** —
 story structure, status lifecycle, amendment pattern, and the
 umbrella / phase-split / coordinator shapes. Short version:
 
@@ -38,7 +38,7 @@ umbrella / phase-split / coordinator shapes. Short version:
 5. Umbrella stories collect small related tweaks; coordinator
    stories organize multi-sub-story arcs. No "epics" artifact.
 
-Read `docs/project-management.md` before filing your first story.
+Read `docs/project-management/methodology.md` before filing your first story.
 
 ### Operational workflow docs
 
