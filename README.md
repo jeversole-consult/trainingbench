@@ -81,7 +81,7 @@ user-creation step needed before trying the shipped demo agent.
 - **[ATTRIBUTIONS.md](ATTRIBUTIONS.md)** — third-party dataset references (GSM8K)
 - **[`docs/design/`](docs/design/)** — architecture + Sweet Spot + agent model
 - **[BACKLOG.md](BACKLOG.md)** — in-flight stories + what's shipped
-- **[`docs/user-stories/`](docs/user-stories/)** — every story that
+- **[`docs/project-management/user-stories/`](docs/project-management/user-stories/)** — every story that
   shaped the current state (TrainingBench's development history is
   stored as the stories themselves)
 - **[`docs/project-management/methodology.md`](docs/project-management/methodology.md)** —

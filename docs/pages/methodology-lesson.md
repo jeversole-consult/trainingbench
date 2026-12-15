@@ -213,8 +213,8 @@ made):
 - **Training script**: `training/math/train.py`
 - **Search log**: [`docs/math-example/sweet-spot-search-log.md`](../../docs/math-example/sweet-spot-search-log.md)
 - **Methodology**: [`docs/math-example/methodology.md`](../../docs/math-example/methodology.md)
-- **The reframe story**: [TB-US-093](../../docs/user-stories/tb-us-093.md)
-- **The fairness story**: [TB-US-092](../../docs/user-stories/tb-us-092.md)
+- **The reframe story**: [TB-US-093](../../docs/project-management/user-stories/tb-us-093.md)
+- **The fairness story**: [TB-US-092](../../docs/project-management/user-stories/tb-us-092.md)
 - **Original closing memory** (now historical): see `docs/math-example/rank-sweep-results.md`
 
 If you find something we missed — a different bug, a missed

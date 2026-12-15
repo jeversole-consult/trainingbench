@@ -12,8 +12,8 @@ harness. All pre-wired. Running the three experiments shows what the
 TB staged-progression workflow does and how each component is pinned
 and measured.
 
-> **Methodology correction applied 2026-11-07** ([TB-US-092](../../docs/user-stories/tb-us-092.md),
-> [TB-US-093](../../docs/user-stories/tb-us-093.md)).
+> **Methodology correction applied 2026-11-07** ([TB-US-092](../../docs/project-management/user-stories/tb-us-092.md),
+> [TB-US-093](../../docs/project-management/user-stories/tb-us-093.md)).
 > Nine PEFT trials run through 2026-11-06 reported adapter gains of
 > up to +17pt vs. bare Llama 3.1 8B Instruct. Those measurements
 > used a harness that built inference prompts via raw-string
@@ -93,7 +93,7 @@ format mismatch first.
 ### 2. Multi-seed discipline alone doesn't catch format artifacts
 
 We established a 6pt noise envelope at n=200 via multi-seed replication
-([TB-US-081](../../docs/user-stories/tb-us-081.md)).
+([TB-US-081](../../docs/project-management/user-stories/tb-us-081.md)).
 The adapter's +17pt gain was outside that envelope. Multi-seed told
 us the comparison was statistically clean — but the signal it was
 measuring was an artifact, not a capability. Multi-seed is necessary
@@ -200,7 +200,7 @@ model = AutoModelForCausalLM.from_pretrained(
 ## Historical: Targeted retraining on the base variant (2026-10-31)
 
 To prove the workflow does more than "ships at zero",
-[TB-US-075](../../docs/user-stories/tb-us-075.md)
+[TB-US-075](../../docs/project-management/user-stories/tb-us-075.md)
 applied the classical **train / validate / holdout** methodology to
 targeted retraining:
 

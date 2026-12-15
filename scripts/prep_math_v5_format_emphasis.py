@@ -18,7 +18,7 @@ Overlap-safe:
 - The holdout 200 are from train split (seed=43)
 - Script verifies 100-extra ∩ holdout = ∅
 
-See docs/user-stories/tb-us-076.md Option B.
+See docs/project-management/user-stories/tb-us-076.md Option B.
 """
 
 from __future__ import annotations

@@ -230,7 +230,7 @@ to link to).
 
 ### Delivered
 
-- **`README.md`** — rewritten from stale "PEFT Demonstration Research" framing to operator-facing 2-minute hook. ~80 lines, four sections (What is this? / Who is it for? / See it running / Install) + Documentation + License + Contribute. Install one-liner + link to INSTALL.md. Documentation section points at `docs/design/`, BACKLOG.md, `docs/user-stories/` (dual-surface alignment with Pages is deferred — see scope notes).
+- **`README.md`** — rewritten from stale "PEFT Demonstration Research" framing to operator-facing 2-minute hook. ~80 lines, four sections (What is this? / Who is it for? / See it running / Install) + Documentation + License + Contribute. Install one-liner + link to INSTALL.md. Documentation section points at `docs/design/`, BACKLOG.md, `docs/project-management/user-stories/` (dual-surface alignment with Pages is deferred — see scope notes).
 - **`INSTALL.md`** — audit + supplementation of the existing TB-US-002 install doc:
   - **Track A / Track B GPU-vs-CPU fork** callout in the "Supported environment" section
   - **Step 4 env table** updated to reflect auto-generated SECRET_KEY, PASSWORD_SALT, DEFAULT_ADMIN_PASSWORD (TB-US-049 + TB-US-050) — operators no longer have to set these; defaults are secure. Also added TB_SKIP_FIRST_RUN_SEED + SITE_PASSPHRASE rows + TL;DR footer.
@@ -245,7 +245,7 @@ to link to).
 
 - **R3 dual-surface alignment (README → GitHub Pages):** DEFERRED. TB-US-060 (Pages site) isn't shipped. README's "Learn more" was simplified to a Documentation section that links to the in-repo `docs/` tree. When TB-US-060 lands, this is a one-line update.
 - **R4 screenshots:** DEFERRED. Operator-driven asset (actual browser screenshot of the running app). Noted as future TB-US-045 reactive tweak.
-- **R5 old-docs cleanup:** minimal pass completed. Audit found 2 matches for stale terms (`docs/design/sweet-spot-architecture.md` has a historical `training_set_id` reference — legitimate; `docs/user-stories/tb-us-066.md` references the still-current "Create Training Run" modal button — accurate). No rewrite needed.
+- **R5 old-docs cleanup:** minimal pass completed. Audit found 2 matches for stale terms (`docs/design/sweet-spot-architecture.md` has a historical `training_set_id` reference — legitimate; `docs/project-management/user-stories/tb-us-066.md` references the still-current "Create Training Run" modal button — accurate). No rewrite needed.
 - **R6 licensing (Apache 2.0):** confirmed in LICENSE; README + CONTRIBUTING both reference it.
 - **R7 CONTRIBUTING:** shipped; stance is "not accepting external PRs at v0.1" per TB-US-015 arc.
 - **AC8 fresh-install verification:** EXPLICITLY DEFERRED. Can't run a fresh install walkthrough on the live operator install without destroying state. First real walkthrough will happen when operator (or a tester) does an actual clean install post-launch; verified-on details will be added to INSTALL.md's "What's verified, what isn't" section at that point.

@@ -167,5 +167,5 @@ work — likely more than one future story.
 - `requirements.txt` — the authoritative list of Python deps
 - `trainingbench.service` — the systemd template (referenced from the
   install doc as an optional production-launch step)
-- `docs/user-stories/template.md` — the story format
+- `docs/project-management/user-stories/template.md` — the story format
 - User story methodology: `BACKLOG.md`

@@ -26,7 +26,7 @@ record of the decision, not a project-management
 artifact that gets closed and forgotten.
 
 > **README puts it as**: "TrainingBench's development is
-> story-driven — see `docs/user-stories/` for the stories
+> story-driven — see `docs/project-management/user-stories/` for the stories
 > that shaped the current state."
 
 This methodology doc is the companion to that one-liner.
@@ -38,7 +38,7 @@ This methodology doc is the companion to that one-liner.
 ### Where stories live
 
 ```
-docs/user-stories/tb-us-NNN.md
+docs/project-management/user-stories/tb-us-NNN.md
 ```
 
 Each story is a markdown file. Numbering is sequential
@@ -235,7 +235,7 @@ Amendment commits add `(amendment)` to the subject:
 The story file's **Commit hash(es)** frontmatter field
 records the SHA(s). On close, update the field; on
 amendment, append. This makes `grep "<sha>"
-docs/user-stories/` work for tracing a commit back to
+docs/project-management/user-stories/` work for tracing a commit back to
 its story.
 
 ### Version bumps
@@ -337,15 +337,15 @@ than in a separate RFC doc that could drift.
 ## Finding your way around
 
 - **See every story by status**: `ls
-  docs/user-stories/` and open any file to read its
+  docs/project-management/user-stories/` and open any file to read its
   frontmatter.
 - **Follow a commit back to its story**: `git log
   --oneline | grep TB-US-` finds the story reference,
-  then open `docs/user-stories/tb-us-NNN.md`.
+  then open `docs/project-management/user-stories/tb-us-NNN.md`.
 - **Find a story by topic**: `grep -r <keyword>
-  docs/user-stories/`. The Story and Background
+  docs/project-management/user-stories/`. The Story and Background
   sections usually name the topic clearly.
-- **Trace amendments**: `grep "Amendment" docs/user-stories/`
+- **Trace amendments**: `grep "Amendment" docs/project-management/user-stories/`
   surfaces stories that were walked back.
 
 That's the system. Stories are the medium; this doc

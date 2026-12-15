@@ -1,7 +1,7 @@
 # Contributing to TrainingBench
 
 TrainingBench is **story-driven**: every change — from a one-line
-tweak to a multi-week spike — starts as a story in `docs/user-stories/`
+tweak to a multi-week spike — starts as a story in `docs/project-management/user-stories/`
 and gets tracked in [BACKLOG.md](BACKLOG.md). Those story files ARE
 the project's development history; `git log` complements but doesn't
 replace them.
@@ -29,7 +29,7 @@ story structure, status lifecycle, amendment pattern, and the
 umbrella / phase-split / coordinator shapes. Short version:
 
 1. A need surfaces (operator ask, bug, design spike, polish idea).
-2. A user story file is created at `docs/user-stories/tb-us-NNN.md`.
+2. A user story file is created at `docs/project-management/user-stories/tb-us-NNN.md`.
    Status starts as **Backlog**.
 3. When execution starts, status flips to **In Progress**.
 4. When shipped, status flips to **Completed**. The story file stays —
@@ -74,7 +74,7 @@ If you want to engage:
 
 Post-v0.1, this policy will be reviewed. If you want to track that
 decision, follow the launch coordinator story at
-[`docs/user-stories/tb-us-015.md`](docs/user-stories/tb-us-015.md).
+[`docs/project-management/user-stories/tb-us-015.md`](docs/project-management/user-stories/tb-us-015.md).
 
 ## For the maintainer (process notes)
 

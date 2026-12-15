@@ -3,7 +3,7 @@
 <!--
 How to use this template:
 
-1. Copy this file to `docs/user-stories/tb-us-NNN.md` where NNN is the
+1. Copy this file to `docs/project-management/user-stories/tb-us-NNN.md` where NNN is the
    next available number (zero-padded to three digits — 001, 002, 010,
    100). The filename is exactly the story ID, lowercased, with no
    descriptive slug.

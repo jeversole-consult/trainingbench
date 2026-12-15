@@ -66,7 +66,7 @@ fix was proposed.
 Write a story file for the fix. This is where the bug becomes
 tracked work.
 
-- **Artifact**: `docs/user-stories/tb-us-NNN.md` with:
+- **Artifact**: `docs/project-management/user-stories/tb-us-NNN.md` with:
   - Status `Proposed`
   - Clear reproduction steps (copy from Phase 1)
   - Root cause (specific file + line reference if known)
@@ -291,7 +291,7 @@ private release-cut rehearsal:
 **Observed**: TB-US-068 Phase C WSL rehearsal; browser landed
 at gate.html with "Gate verification not enabled" instead of
 reaching the login page.
-**Draft**: `docs/user-stories/tb-us-071.md`, status Proposed.
+**Draft**: `docs/project-management/user-stories/tb-us-071.md`, status Proposed.
 **Fire**: status → In Progress; notification pipeline fired.
 **Fix**: `static/login.js` — removed the pre-fetch
 short-circuit; `/auth/check-gate` is now the authoritative
@@ -311,7 +311,7 @@ localStorage intervention needed.
 **Observed**: TB-US-072 lab-machine acceptance sweep; smoke
 training subprocess died with `TypeError: TrainingArguments.
 __init__() got an unexpected keyword argument 'logging_dir'`.
-**Draft**: `docs/user-stories/tb-us-074.md`, status Proposed.
+**Draft**: `docs/project-management/user-stories/tb-us-074.md`, status Proposed.
 **Fire**: status → In Progress; notification pipeline fired.
 **Fix**: `training/math/train.py` — one-line removal of
 `logging_dir=str(logs_dir / "gsm8k")` from the
@@ -348,7 +348,7 @@ TB-US-074 approach is preferred.**
 
 - Story-driven development principles: `CONTRIBUTING.md`
 - Companion doc: [`upgrade-publishing-workflow.md`](upgrade-publishing-workflow.md)
-- Worked example stories: `docs/user-stories/tb-us-071.md`,
-  `docs/user-stories/tb-us-074.md`
+- Worked example stories: `docs/project-management/user-stories/tb-us-071.md`,
+  `docs/project-management/user-stories/tb-us-074.md`
 - Review docs that surfaced the two example bugs:
   `docs/release/v0.1.0-rc1-rehearsal-review.md`

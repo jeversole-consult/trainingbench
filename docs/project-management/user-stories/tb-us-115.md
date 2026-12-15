@@ -35,7 +35,7 @@ context are UNTOUCHED per the story's Not-in-scope rule.
   returns zero matches; first-run banner text is clean.
 - **AC2**: `git grep "TB-US-" README.md INSTALL.md`
   returns zero matches.
-- **AC3**: `docs/user-stories/*.md` untouched; code
+- **AC3**: `docs/project-management/user-stories/*.md` untouched; code
   comments with `TB-US-` prefix retained.
 - **AC4**: Commit messages and developer-facing surfaces
   unaffected.
@@ -88,7 +88,7 @@ End-user surfaces (scrub target):
   install flow
 
 Developer surfaces (NOT in scope — keep IDs):
-- `docs/user-stories/` (the stories themselves)
+- `docs/project-management/user-stories/` (the stories themselves)
 - Code comments where a story ID genuinely aids a
   maintainer reading the file
 - Commit messages and PR descriptions
@@ -115,7 +115,7 @@ Developer surfaces (NOT in scope — keep IDs):
 - **AC2**: `git grep "TB-US-" README.md INSTALL.md`
   returns zero matches (or only matches that are
   deliberately preserved, with inline justification).
-- **AC3**: `docs/user-stories/` and code-comment references
+- **AC3**: `docs/project-management/user-stories/` and code-comment references
   are UNTOUCHED by this story.
 - **AC4**: Commit messages, PR descriptions, and
   developer-facing docs remain free to use the IDs.
@@ -129,7 +129,7 @@ Developer surfaces (NOT in scope — keep IDs):
   would block legitimate developer-facing uses in the
   published repo). The scrub here is a human review of
   end-user-facing surfaces.
-- Changes to the `docs/user-stories/` filename convention.
+- Changes to the `docs/project-management/user-stories/` filename convention.
 
 ## Design notes
 

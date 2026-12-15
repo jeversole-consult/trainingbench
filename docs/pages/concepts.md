@@ -21,7 +21,7 @@ agent-selector re-contexts all agent-scoped UI without reload.
 An agent has a lifecycle: `active` → `retired` (soft-delete; data
 preserved, agent read-only, reactivation possible).
 
-Covered in [TB-US-044](https://github.com/eversole-learning/trainingbench/blob/main/docs/user-stories/tb-us-044.md).
+Covered in [TB-US-044](https://github.com/eversole-learning/trainingbench/blob/main/docs/project-management/user-stories/tb-us-044.md).
 
 ## Versioned component
 
@@ -50,7 +50,7 @@ Every version is in exactly one state:
 
 Transitions: `draft → released → deprecated`. One-way; no reverse.
 
-Covered in [TB-US-043](https://github.com/eversole-learning/trainingbench/blob/main/docs/user-stories/tb-us-043.md).
+Covered in [TB-US-043](https://github.com/eversole-learning/trainingbench/blob/main/docs/project-management/user-stories/tb-us-043.md).
 
 ## Sweet Spot
 
@@ -82,7 +82,7 @@ A promotion sets which released version plays each role:
 
 Note the eval harness is **not** a Sweet Spot axis — it's a
 measurement sidecar, not a production component. (See
-[TB-US-043 Q5](https://github.com/eversole-learning/trainingbench/blob/main/docs/user-stories/tb-us-043.md).)
+[TB-US-043 Q5](https://github.com/eversole-learning/trainingbench/blob/main/docs/project-management/user-stories/tb-us-043.md).)
 
 ## Experiment
 
@@ -134,7 +134,7 @@ functions**:
 The drawer agent-selector doesn't affect the admin tier. Admin items
 are not agent-scoped.
 
-Covered in [TB-US-062](https://github.com/eversole-learning/trainingbench/blob/main/docs/user-stories/tb-us-062.md).
+Covered in [TB-US-062](https://github.com/eversole-learning/trainingbench/blob/main/docs/project-management/user-stories/tb-us-062.md).
 
 ## Harness
 
@@ -153,7 +153,7 @@ change to the harness module itself produces a new harness version.
 
 Shipped: `harnesses.math_qa_v1` for GSM8K-style math word problems.
 
-Covered in [TB-US-056](https://github.com/eversole-learning/trainingbench/blob/main/docs/user-stories/tb-us-056.md).
+Covered in [TB-US-056](https://github.com/eversole-learning/trainingbench/blob/main/docs/project-management/user-stories/tb-us-056.md).
 
 ## See also
 

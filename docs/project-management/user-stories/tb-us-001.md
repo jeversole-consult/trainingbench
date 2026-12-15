@@ -35,7 +35,7 @@ metadata captured to a structured log file so multiple runs can be
 compared after the fact.
 
 This is the first user story exercising the change-management
-methodology for TrainingBench (see `docs/user-stories/template.md`).
+methodology for TrainingBench (see `docs/project-management/user-stories/template.md`).
 
 ## Requirements
 
@@ -152,7 +152,7 @@ R1-R6 all satisfied; AC1-AC5 all satisfied. Story is Completed.
 - Commit `d540c63` ("feat: Add complete GSM8K training pipeline with
   QLoRA") — the baseline this refactors
 - Commit `48fca35` — the implementation
-- `docs/user-stories/template.md` — the story format
-- `docs/user-stories/example.md` — the worked example
+- `docs/project-management/user-stories/template.md` — the story format
+- `docs/project-management/user-stories/example.md` — the worked example
 - TB-US-002 — the install story that will exercise this story's AC3
   and AC4 as a side effect of verifying the install

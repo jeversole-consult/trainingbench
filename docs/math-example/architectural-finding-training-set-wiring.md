@@ -256,8 +256,8 @@ trials run under the correct wiring.
 
 ## Related documents
 
-- `docs/user-stories/tb-us-078.md` — the fix
-- `docs/user-stories/tb-us-079.md` — Trial #5 under correct wiring
+- `docs/project-management/user-stories/tb-us-078.md` — the fix
+- `docs/project-management/user-stories/tb-us-079.md` — Trial #5 under correct wiring
 - `docs/math-example/methodology.md` — research protocol
 - `docs/math-example/study-design.md` — per-trial pre-registrations
 - `docs/math-example/sweet-spot-search-log.md` — chronological

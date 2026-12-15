@@ -35,16 +35,16 @@ Four leaks from this session's commits (file:line
 pointers; actual strings redacted here to avoid
 re-triggering the same patterns):
 
-1. `docs/user-stories/tb-us-115.md:154` — Precedent note
+1. `docs/project-management/user-stories/tb-us-115.md:154` — Precedent note
    mentioned the prior-engagement name and
    "operator-local" references.
 2. `docs/install/windows-wsl2.md:35` — used the
    operator's real username as the example username in
    the WSL2 setup walkthrough.
-3. `docs/user-stories/tb-us-111.md:88` — captured shell
+3. `docs/project-management/user-stories/tb-us-111.md:88` — captured shell
    prompt from the operator's terminal with real
    username and hostname embedded.
-4. `docs/user-stories/tb-us-118.md:81` — operator's
+4. `docs/project-management/user-stories/tb-us-118.md:81` — operator's
    verbatim quote with absolute home path included.
 
 ## Scope
@@ -88,8 +88,8 @@ re-triggering the same patterns):
 ### Why scrub, not exclude
 
 The operator chose "scrub in place" over "exclude
-docs/user-stories/ from publish." Rationale:
-docs/user-stories/ IS part of TB's public story — "the
+docs/project-management/user-stories/ from publish." Rationale:
+docs/project-management/user-stories/ IS part of TB's public story — "the
 development history is stored as the stories themselves"
 is a project principle. Scrubbing specific identifiers
 preserves the narrative while removing PII.

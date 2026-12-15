@@ -15,7 +15,7 @@ overfit. Trial #4 pivots to the Instruct variant + random sampling
 coverage than failures-targeted sampling (which was pedagogical
 for the weak base in Trials #1-3).
 
-See docs/user-stories/tb-us-077.md.
+See docs/project-management/user-stories/tb-us-077.md.
 """
 
 from __future__ import annotations

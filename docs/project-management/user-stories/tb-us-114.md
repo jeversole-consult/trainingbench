@@ -22,8 +22,8 @@ that copy is out of scope for this story.
   see "Agent Builder" as the header subtitle.
 - **AC2**: `git grep -i "AI Chat Agent"` and
   `git grep -i "AI Training Agent"` match only within
-  `docs/user-stories/tb-us-113.md` and
-  `docs/user-stories/tb-us-114.md` (the story records
+  `docs/project-management/user-stories/tb-us-113.md` and
+  `docs/project-management/user-stories/tb-us-114.md` (the story records
   themselves). Zero matches outside `docs/`.
 - **AC3**: README.md and INSTALL.md — neither contains
   these strings; no update required.

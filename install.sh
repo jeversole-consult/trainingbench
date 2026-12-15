@@ -197,7 +197,7 @@ step "Prereq checks"
 if [[ "$(uname)" != "Linux" ]]; then
     die "os-check" \
         "TrainingBench Phase A install supports Linux only (detected $(uname))." \
-        "Mac and Windows are deferred to a later phase. See docs/user-stories/tb-us-107.md."
+        "Mac and Windows are deferred to a later phase. See docs/project-management/user-stories/tb-us-107.md."
 fi
 if [[ -f /etc/os-release ]]; then
     . /etc/os-release

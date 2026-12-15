@@ -213,8 +213,8 @@ that gap. The actual work splits into two sub-stories:
 - [TB-US-063](tb-us-063.md) — adapter versioning;
   auto-register target on successful run completion
 - Files touched (coordinator layer):
-  - `docs/user-stories/tb-us-065.md`, `tb-us-066.md` (new)
-  - `docs/user-stories/tb-us-057.md` (Phase B dependency
+  - `docs/project-management/user-stories/tb-us-065.md`, `tb-us-066.md` (new)
+  - `docs/project-management/user-stories/tb-us-057.md` (Phase B dependency
     update)
 
 ## Completion Notes (2026-10-24)

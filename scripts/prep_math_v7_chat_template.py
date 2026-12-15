@@ -19,7 +19,7 @@ chat-template result), not raw JSONL. This is a divergence from
 v4/v5/v6 which stored `{question, answer}` dicts. Document the
 format change in `instruct-chat-template-results.md`.
 
-See docs/user-stories/tb-us-078.md and
+See docs/project-management/user-stories/tb-us-078.md and
 docs/math-example/study-design.md Trial #5 pre-registration.
 """
 

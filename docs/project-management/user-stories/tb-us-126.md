@@ -72,7 +72,7 @@ conventions in one place.
 
 TrainingBench's development is story-driven. The principle
 is already named in README ("TrainingBench's development
-is story-driven — see docs/user-stories/"), but the WHAT
+is story-driven — see docs/project-management/user-stories/"), but the WHAT
 and HOW aren't documented. A reader has to infer the
 conventions from reading many stories.
 
@@ -199,7 +199,7 @@ conventions (which live elsewhere).
 ## Related
 
 - README.md currently says "TrainingBench's development
-  is story-driven — see docs/user-stories/" but
+  is story-driven — see docs/project-management/user-stories/" but
   provides no further explanation. This doc closes that
   pointer loop.
 - Composes with TB-US-118 / TB-US-125 as part of the

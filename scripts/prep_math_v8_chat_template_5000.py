@@ -12,7 +12,7 @@ Format: tokenizer.apply_chat_template with messages = [system, user,
 assistant], assistant turn ends with `#### N`. This is byte-identical
 to v7's recipe except the random sample.
 
-See docs/user-stories/tb-us-080.md pre-registered Candidate A.
+See docs/project-management/user-stories/tb-us-080.md pre-registered Candidate A.
 """
 from __future__ import annotations
 

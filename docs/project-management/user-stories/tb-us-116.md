@@ -150,7 +150,7 @@ override with `DEFAULT_ADMIN_PASSWORD` in `.env`.
 - Removing all historical references to
   `logs/first-run-admin.txt` from
   `docs/design/first-run-onboarding.md`,
-  `docs/user-stories/tb-us-049.md`, or other historical
+  `docs/project-management/user-stories/tb-us-049.md`, or other historical
   records. Those are permanent — see
   `principle_stories_are_documentation`.
 - Sweeping updates to secondary user-facing docs

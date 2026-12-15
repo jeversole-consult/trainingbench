@@ -44,7 +44,7 @@ The architectural thinking that governs how TB is built.
   before/after comparisons, promotion flow. Builds on the
   agent architecture.
 
-### User stories — `docs/user-stories/`
+### User stories — `docs/project-management/user-stories/`
 
 Every piece of TB work lives as a user story file
 (`tb-us-NNN.md`). Stories are permanent documentation; their

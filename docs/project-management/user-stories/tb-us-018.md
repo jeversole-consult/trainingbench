@@ -332,7 +332,7 @@ two phases.
 
 ## Related
 
-- **Supersedes:** [PM-US-024 on projmgmt](../../../projmgmt/docs/user-stories/pm-us-024.md)
+- **Supersedes:** [PM-US-024 on projmgmt](../../../projmgmt/docs/project-management/user-stories/pm-us-024.md)
   — Retired 2026-10-13 after being drafted against the wrong
   app. See its Retirement Notes for the context trail. This
   story's scope expanded from PM-US-024's "just left nav" to
