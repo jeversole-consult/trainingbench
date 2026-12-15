@@ -23,22 +23,22 @@ this shape.
 
 ## How work actually happens here
 
-1. A need surfaces (operator ask, bug, design spike, polish idea).
-2. A user story file is created at `docs/user-stories/tb-us-NNN.md`
-   following the template at `docs/user-stories/template.md`. Status
-   starts as **Proposed**.
-3. BACKLOG.md gets a row for the new story.
-4. When execution starts, status flips to **In Progress** + a
-   notification fires to active operators.
-5. When shipped, status flips to **Completed** + another notification
-   fires. The story file stays — it becomes permanent documentation.
-6. Umbrella stories (`TB-US-045` for small UI tweaks) collect
-   related small changes without spawning dozens of story files.
-7. Coordinator stories (e.g., `TB-US-064`) organize multi-sub-story
-   arcs by linking to their sub-stories.
+Full methodology lives in
+**[`docs/project-management.md`](docs/project-management.md)** —
+story structure, status lifecycle, amendment pattern, and the
+umbrella / phase-split / coordinator shapes. Short version:
 
-See the memory files captured during development (in operator's
-`~/.claude/projects/.../memory/`) for the finer-grained conventions.
+1. A need surfaces (operator ask, bug, design spike, polish idea).
+2. A user story file is created at `docs/user-stories/tb-us-NNN.md`.
+   Status starts as **Backlog**.
+3. When execution starts, status flips to **In Progress**.
+4. When shipped, status flips to **Completed**. The story file stays —
+   it becomes permanent documentation; corrections land as
+   *Amendment* sections rather than status rollbacks.
+5. Umbrella stories collect small related tweaks; coordinator
+   stories organize multi-sub-story arcs. No "epics" artifact.
+
+Read `docs/project-management.md` before filing your first story.
 
 ### Operational workflow docs
 

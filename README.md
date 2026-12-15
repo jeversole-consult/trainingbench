@@ -84,6 +84,10 @@ user-creation step needed before trying the shipped demo agent.
 - **[`docs/user-stories/`](docs/user-stories/)** — every story that
   shaped the current state (TrainingBench's development history is
   stored as the stories themselves)
+- **[`docs/project-management.md`](docs/project-management.md)** —
+  the methodology behind the story-driven development: structure,
+  status lifecycle, amendments, umbrella / phase-split / coordinator
+  shapes
 
 ## License
 
