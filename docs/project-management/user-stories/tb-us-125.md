@@ -2,11 +2,56 @@
 
 **Status**: Completed
 **Created**: 2026-12-14
-**Completed**: 2026-12-14 (initial); 2026-12-14 (orientation amendment); 2026-12-15 (Step 1 + 2 install-friction amendment)
+**Completed**: 2026-12-14 (initial); 2026-12-14 (orientation amendment); 2026-12-15 (Step 1 + 2 install-friction amendment); 2026-12-16 (Step 3 Python-symlink amendment)
 **Author**: Jesse Eversole
 **Commit hash(es)**: (filled on commit)
 
-## Amendment (2026-12-15)
+## Amendment (2026-12-16)
+
+Operator flag during the dress-rehearsal:
+
+> "this python install was difficult and we need to point this
+> out in the documentation, this is the kind of thing that can
+> really discourage the installer"
+
+What the operator hit: `brew install python@3.13` installs a
+keg-only formula with versioned binaries only (`python3.13`,
+`pip3.13`), no unversioned `python3` symlink. After the install,
+`which python3` still returns `/usr/bin/python3` (system 3.9),
+which is too old for TB. The initial Step 3 wording — "add
+Homebrew's Python to your PATH ahead of the system Python" —
+was handwavy and misleading, since even with the correct PATH
+order the bare name `python3` doesn't resolve to a brew entry.
+
+Session-level debugging also detoured through:
+- Attempting `brew install python` (installed `python@3.15` as
+  the current default, ahead of TB's verified 3.11–3.13 range)
+- `brew unlink python@3.15` + `brew link --force --overwrite
+  python@3.13` — the "Already linked" warning on a keg-only
+  formula is misleading; it doesn't actually create the
+  unversioned `python3` symlink
+- Final working path: manual `ln -sf` of
+  `/opt/homebrew/opt/python@3.13/bin/python3.13` →
+  `/opt/homebrew/bin/python3` (same for pip)
+
+Patched Step 3 of `docs/install/mac.md` with:
+- A prominent **"Python on Mac has a surprise"** callout
+  explaining WHY `which python3` still returns `/usr/bin/python3`
+  after the brew install (keg-only formula, no unversioned
+  symlink).
+- The **two-line `ln -sf` fix** as the primary recommended
+  path (with `hash -r` to clear zsh's command cache).
+- A **"Why not `brew install python`"** subsection explaining
+  that the unversioned formula installs whatever current-default
+  Python is, which may be newer than TB's verified range.
+- A **recovery subsection** for operators who already hit the
+  `brew install python` detour.
+- Verify commands for `tesseract` and `pdftoppm` at the end.
+
+The initial doc's one sentence about this ("If you see an older
+version, add Homebrew's Python to your PATH") expanded to ~60
+lines of explicit guidance. Length justified by the "this can
+discourage the installer" operator flag.
 
 Operator hit two friction points walking the Mac doc on their
 MacBook during the dress-rehearsal install. Both were things

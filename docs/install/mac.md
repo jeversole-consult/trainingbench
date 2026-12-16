@@ -274,20 +274,83 @@ Install Python 3.13, OCR / PDF tools:
 brew install python@3.13 tesseract poppler
 ```
 
-`python@3.13` installs Python 3.13 with `pip` and the `venv`
-module bundled — no separate packages needed on Mac (unlike
-Ubuntu where `python3-venv` and `python3-pip` are split out).
+Now the **single most annoying moment of the Mac install.**
 
-Verify Python is reachable:
+### ⚠️ Python on Mac has a surprise: `python3` is still macOS's old one
+
+After `brew install python@3.13` finishes, type:
 
 ```bash
+which python3
 python3 --version
 ```
 
-You should see `Python 3.13.x`. If you see an older version
-(3.10 or earlier), add Homebrew's Python to your PATH ahead of
-the system Python — brew's install step prints the exact line
-to add to your shell profile.
+You'll almost certainly see `/usr/bin/python3` and `Python 3.9.6`
+(or similar). Not what you installed. The Python 3.13 you just
+installed with brew is at `/opt/homebrew/opt/python@3.13/bin/python3.13`
+— note the explicit **3.13** suffix — not a plain `python3`.
+
+Reason: `python@3.13` is a **keg-only** Homebrew formula. It
+installs only versioned binaries (`python3.13`, `pip3.13`,
+`pydoc3.13`, …) and deliberately does NOT create an unversioned
+`python3` symlink. Your system's ancient Python at `/usr/bin/python3`
+keeps winning the PATH lookup for the bare name `python3`.
+
+If you leave it this way, TB's `./install.sh` in Step 6 will
+create its virtualenv against Python 3.9 — too old for TB (which
+wants 3.11, 3.12, or 3.13). You need the symlink.
+
+### Fix: two manual symlinks
+
+```bash
+ln -sf /opt/homebrew/opt/python@3.13/bin/python3.13 /opt/homebrew/bin/python3
+ln -sf /opt/homebrew/opt/python@3.13/bin/pip3.13 /opt/homebrew/bin/pip3
+hash -r
+which python3
+python3 --version
+```
+
+Expected: `which python3` returns `/opt/homebrew/bin/python3`.
+`python3 --version` returns `Python 3.13.x`. `hash -r` clears
+zsh's command cache; without it, zsh may keep returning the old
+path for a while.
+
+### Why not `brew install python`?
+
+You might see advice to run `brew install python` (no `@` suffix)
+— that formula DOES create the unversioned `python3` symlink
+automatically. The catch: it installs whichever Python the current
+Homebrew release considers "the default," which is usually the
+latest. As of 2026-12 that's **Python 3.15**, which is newer than
+TrainingBench's verified range (3.11–3.13). Torch and bitsandbytes
+wheels for 3.15 aren't yet on PyPI, so the venv's `pip install`
+in Step 6 can fail on compile errors.
+
+**Stick with explicit `python@3.13` + the manual symlinks above.**
+Predictable, version-pinned, and matches INSTALL.md's verified
+Python range.
+
+### If you already ran `brew install python` and got 3.15
+
+Recover back to 3.13:
+
+```bash
+brew unlink python@3.15        # remove the 3.15 unversioned symlink
+# The following lines re-create the 3.13 unversioned symlinks.
+# brew link --force on a keg-only formula is unreliable; the manual
+# symlink is the dependable path:
+ln -sf /opt/homebrew/opt/python@3.13/bin/python3.13 /opt/homebrew/bin/python3
+ln -sf /opt/homebrew/opt/python@3.13/bin/pip3.13 /opt/homebrew/bin/pip3
+hash -r
+python3 --version              # should now say 3.13.x
+```
+
+### Verify tesseract and poppler
+
+```bash
+tesseract --version   # should print a version number
+pdftoppm -v           # should print poppler version
+```
 
 ---
 
