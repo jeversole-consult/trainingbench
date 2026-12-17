@@ -35,6 +35,32 @@ Not tied to Darwin: affects any fresh install on any OS; happens
 to surface first on this Mac dress-rehearsal because the operator
 had never done a Mac install (no HF cache).
 
+## Amendment (2026-12-17): macOS realpath --relative-to
+
+Mac install completed end-to-end — Install complete, smoke test
+passed. But the final "To start TrainingBench" hint rendered
+with a broken path:
+
+```
+realpath: illegal option -- -
+usage: realpath [-q] [path ...]
+  /bin/python -m uvicorn ...
+```
+
+Root cause: `realpath --relative-to=X Y` is a GNU coreutils
+extension. macOS ships BSD `realpath` which doesn't support
+`--relative-to`; the command errors to stderr and substitutes
+nothing, producing the malformed `/bin/python ...` line.
+
+install.sh change:
+- Replaced the GNU-specific `realpath --relative-to` call with
+  `python3 -c "import os,sys; print(os.path.relpath(sys.argv[1],
+  sys.argv[2]))"` — portable across Linux (GNU and BSD toolchains)
+  and macOS without a coreutils dep.
+
+Cosmetic fix only — the install completed correctly; this bug
+only affected the printed "how to start the service" command.
+
 ## Resolution
 
 ### install.sh patches

@@ -663,7 +663,10 @@ echo "  Admin login: username ${BOLD}admin${RESET} / password ${BOLD}changeme${R
 echo "  Chat login:  username ${BOLD}tbench${RESET} / password ${BOLD}changeme${RESET} (change on first login)"
 echo ""
 echo "To start TrainingBench:"
-echo "  $(realpath --relative-to="$PWD" "$TB_VENV")/bin/python -m uvicorn backend.api.main:app --host 127.0.0.1 --port $APP_PORT"
+# TB-US-130: GNU realpath --relative-to isn't on macOS BSD realpath.
+# Use python3 os.path.relpath for a portable relative path.
+VENV_RELPATH=$(python3 -c "import os,sys; print(os.path.relpath(sys.argv[1], sys.argv[2]))" "$TB_VENV" "$PWD")
+echo "  $VENV_RELPATH/bin/python -m uvicorn backend.api.main:app --host 127.0.0.1 --port $APP_PORT"
 echo ""
 echo "Then open your browser to: ${BOLD}http://localhost:$APP_PORT${RESET}"
 echo ""
