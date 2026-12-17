@@ -552,10 +552,15 @@ cleanup_firstrun() {
 }
 trap cleanup_firstrun EXIT
 
-# Wait for the service to respond on /version
-info "Waiting for service to come up..."
+# Wait for the service to respond on /version. First-boot can take
+# significantly longer than steady-state because the HuggingFace
+# embedding model (~85 MB) is downloaded on first start. 180 seconds
+# covers typical home bandwidth; on constrained connections, operators
+# can override via TB_FIRSTRUN_TIMEOUT_S.
+FIRSTRUN_TIMEOUT_S="${TB_FIRSTRUN_TIMEOUT_S:-180}"
+info "Waiting for service to come up (timeout: ${FIRSTRUN_TIMEOUT_S}s; first boot downloads an embedding model)..."
 service_up=0
-for i in $(seq 1 30); do
+for i in $(seq 1 "$FIRSTRUN_TIMEOUT_S"); do
     if curl -s -f --max-time 2 "http://127.0.0.1:$APP_PORT/version" >/dev/null 2>&1; then
         service_up=1
         break
@@ -565,8 +570,8 @@ done
 
 if [[ "$service_up" != "1" ]]; then
     cleanup_firstrun
-    die "first-run" "Service did not come up in 30s." \
-        "Check logs/install-firstrun.stdout and logs/install.log for startup errors."
+    die "first-run" "Service did not come up in ${FIRSTRUN_TIMEOUT_S}s." \
+        "Check logs/install-firstrun.stdout and logs/install.log for startup errors. If you're on slow bandwidth and the embedding model is still downloading, re-run with TB_FIRSTRUN_TIMEOUT_S=600 ./install.sh"
 fi
 ok "Service responding on port $APP_PORT"
 

@@ -2,9 +2,38 @@
 
 **Status**: Completed
 **Created**: 2026-12-17
-**Completed**: 2026-12-17
+**Completed**: 2026-12-17 (initial); 2026-12-17 (first-run timeout amendment)
 **Author**: Jesse Eversole
 **Commit hash(es)**: (filled on commit)
+
+## Amendment (2026-12-17): first-run timeout
+
+Operator's Mac install got past OS check + pip install (bitsandbytes
+filtered correctly) but failed at first-run with "Service did not
+come up in 30s." Manual uvicorn launch showed the backend is
+healthy — the issue was the 30s wait window being too short on a
+fresh install.
+
+Root cause: on first boot, TB downloads the HuggingFace embedding
+model `all-MiniLM-L6-v2` (~85 MB). On typical home bandwidth the
+download + model-reconstruction + tokenizer-file fetches push the
+"Uvicorn running" message past the 30s window. Subsequent boots
+are fast (model is cached under `~/.cache/huggingface/`), but the
+install-time first-boot is exactly when the model isn't cached.
+
+install.sh changes:
+- Replaced the hardcoded 30s wait loop with
+  `FIRSTRUN_TIMEOUT_S="${TB_FIRSTRUN_TIMEOUT_S:-180}"` — 6x the
+  prior default, env-overridable for slow connections.
+- "Waiting for service to come up" message now names the timeout
+  and the embedding-model-download reason so the operator isn't
+  staring at a silent bar.
+- Failure hint now tells the operator about `TB_FIRSTRUN_TIMEOUT_S`
+  for a retry with longer window.
+
+Not tied to Darwin: affects any fresh install on any OS; happens
+to surface first on this Mac dress-rehearsal because the operator
+had never done a Mac install (no HF cache).
 
 ## Resolution
 
