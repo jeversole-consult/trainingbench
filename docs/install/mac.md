@@ -445,7 +445,7 @@ TrainingBench**:
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | `install.sh` aborts with "sudo apt install ..." message | Prereq missing; the error text is Ubuntu-specific | The specific package name in the message maps to a brew formula. For `python3-pip` / `python3-venv` → already in `python@3.13`; re-run Step 3. For `tesseract-ocr` → `brew install tesseract`. For `poppler-utils` → `brew install poppler`. |
-| `pip install` fails on `bitsandbytes` | Mac doesn't have CUDA; the wheel install fails | Expected on Mac. The failure doesn't block the install — TB will run Track B without adapter training. If install.sh aborts hard on this, re-run with `--skip-adapter-stack` (TODO: flag doesn't exist yet; file an issue) or edit `requirements.txt` to make `bitsandbytes` optional. |
+| `pip install` fails on `bitsandbytes` | Mac doesn't have CUDA; the wheel install fails | **Should not happen as of TB-US-130** — `install.sh` filters `bitsandbytes` from the install list on Darwin automatically. If you still hit this, verify your `./install.sh` is from a current pull (the OS detection block should include a `Darwin)` branch). |
 | `curl http://localhost:11434/api/tags` fails | Ollama service not running | `brew services start ollama` and recheck. |
 | Browser can't reach `localhost:8005` after uvicorn starts | Another process holding the port, or uvicorn bound to wrong interface | `lsof -iTCP:8005 -sTCP:LISTEN` shows the holder. If nothing there, confirm uvicorn log shows `Uvicorn running on http://127.0.0.1:8005`. |
 | `python3` points at macOS system Python (3.9 or similar) | brew's Python not on PATH ahead of system | Follow brew's post-install PATH hint; `which python3` should show `/opt/homebrew/bin/python3`. |

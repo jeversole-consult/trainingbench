@@ -16,10 +16,14 @@
 #   - Prompts for admin email, LLM provider, demo-seed choice
 #   - Starts TB briefly to validate first-run + run smoke test
 #
-# Compatibility (Phase A):
-#   - Developed + tested on Ubuntu 24.04 LTS
-#   - Other Linux distros: untested; attempt at your own risk
-#   - Mac/Windows: deferred to a later phase
+# Compatibility:
+#   - Linux: developed + tested on Ubuntu 24.04 LTS; other distros
+#     untested (attempt at your own risk — see docs/install/linux.md)
+#   - macOS (Apple Silicon): Track B only (Ollama-backed inference);
+#     CUDA-only deps like bitsandbytes are filtered out
+#     (TB-US-130). See docs/install/mac.md for the Mac prep steps.
+#   - Windows: not supported directly; use WSL2 and follow the Linux
+#     path (see docs/install/windows-wsl2.md).
 #
 # Written in bash so the installer itself has no venv-or-Python-
 # version dependency beyond the system shell.
@@ -193,21 +197,40 @@ fi
 
 step "Prereq checks"
 
-# OS detection (Phase A: warn on non-Ubuntu Linux; bail on Mac/Windows)
-if [[ "$(uname)" != "Linux" ]]; then
-    die "os-check" \
-        "TrainingBench Phase A install supports Linux only (detected $(uname))." \
-        "Mac and Windows are deferred to a later phase. See docs/project-management/user-stories/tb-us-107.md."
-fi
-if [[ -f /etc/os-release ]]; then
-    . /etc/os-release
-    ok "OS detected: ${PRETTY_NAME:-Linux}"
-    if [[ "$ID" != "ubuntu" ]]; then
-        warn "Phase A was tested only on Ubuntu 24.04 LTS. Other distros are untested; proceeding anyway."
-    fi
-else
-    warn "Could not read /etc/os-release — proceeding but prereqs may need manual review."
-fi
+# OS detection (TB-US-130: Linux primary, macOS secondary, others bail)
+TB_OS="$(uname)"
+case "$TB_OS" in
+    Linux)
+        if [[ -f /etc/os-release ]]; then
+            . /etc/os-release
+            ok "OS detected: ${PRETTY_NAME:-Linux}"
+            if [[ "$ID" != "ubuntu" ]]; then
+                warn "install.sh was developed on Ubuntu 24.04 LTS. Other distros are untested; proceeding anyway."
+            fi
+        else
+            warn "Could not read /etc/os-release — proceeding but prereqs may need manual review."
+        fi
+        ;;
+    Darwin)
+        MAC_VERSION="$(sw_vers -productVersion 2>/dev/null || echo 'unknown')"
+        ok "OS detected: macOS $MAC_VERSION"
+        warn "macOS is Track B only (Ollama-backed inference). Adapter training (Track A) requires CUDA and will be skipped."
+        ;;
+    *)
+        die "os-check" \
+            "Unsupported OS: $TB_OS." \
+            "See docs/install/ for supported platforms (Linux, macOS, Windows via WSL2)."
+        ;;
+esac
+
+# OS-aware install hint for need_bin / warn messages
+hint_for() {
+    local pkg="$1"
+    case "$TB_OS" in
+        Darwin) echo "On macOS: brew install $pkg (see docs/install/mac.md)" ;;
+        *)      echo "On Ubuntu: sudo apt install $pkg" ;;
+    esac
+}
 
 # Required system binaries
 need_bin() {
@@ -221,10 +244,10 @@ need_bin() {
     ok "$bin present"
 }
 
-need_bin python3     "On Ubuntu: sudo apt install python3 python3-venv python3-pip"
-need_bin pip3        "On Ubuntu: sudo apt install python3-pip"
-need_bin git         "On Ubuntu: sudo apt install git"
-need_bin curl        "On Ubuntu: sudo apt install curl"
+need_bin python3     "$(hint_for 'python@3.13 (or python3 via your distro package manager)')"
+need_bin pip3        "$(hint_for 'python@3.13 (pip ships with brew python)')"
+need_bin git         "$(hint_for git)"
+need_bin curl        "$(hint_for curl)"
 
 # Python version check
 PY_VERSION_MAJOR=$(python3 -c 'import sys; print(sys.version_info.major)')
@@ -240,7 +263,7 @@ ok "Python $PY_VERSION_MAJOR.$PY_VERSION_MINOR"
 if ! python3 -c 'import venv' 2>/dev/null; then
     die "prereq-check" \
         "Python 'venv' module not available." \
-        "On Ubuntu: sudo apt install python3-venv"
+        "$(hint_for 'python3-venv (bundled with brew python on macOS)')"
 fi
 ok "python3 -m venv available"
 
@@ -251,13 +274,16 @@ command -v tesseract >/dev/null 2>&1 && has_tesseract=1 && ok "tesseract present
 command -v pdftoppm  >/dev/null 2>&1 && has_poppler=1  && ok "poppler-utils present (PDF rasterization for OCR)"
 if [[ "$has_tesseract" -eq 0 || "$has_poppler" -eq 0 ]]; then
     warn "OCR fallback for scanned PDFs will not work:"
-    [[ "$has_tesseract" -eq 0 ]] && warn "  install: sudo apt install tesseract-ocr"
-    [[ "$has_poppler"  -eq 0 ]] && warn "  install: sudo apt install poppler-utils"
+    [[ "$has_tesseract" -eq 0 ]] && warn "  $(hint_for tesseract)"
+    [[ "$has_poppler"  -eq 0 ]] && warn "  $(hint_for poppler)"
     warn "  non-scanned PDF upload still works."
 fi
 
-# GPU detection → tier
-if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1; then
+# GPU detection → tier (TB-US-130: force Track B on Darwin regardless)
+if [[ "$TB_OS" == "Darwin" ]]; then
+    TRACK="B"
+    ok "Tier: B (macOS: Ollama-backed inference; adapter training not supported)"
+elif command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1; then
     TRACK="A"
     GPU_INFO=$(nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | head -1)
     ok "NVIDIA GPU detected: $GPU_INFO"
@@ -269,9 +295,17 @@ else
 fi
 
 # Memory check (warn only)
+MEM_GB=""
 if [[ -f /proc/meminfo ]]; then
     MEM_KB=$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo)
     MEM_GB=$((MEM_KB / 1024 / 1024))
+elif [[ "$TB_OS" == "Darwin" ]]; then
+    MEM_BYTES=$(sysctl -n hw.memsize 2>/dev/null || echo "")
+    if [[ -n "$MEM_BYTES" ]]; then
+        MEM_GB=$((MEM_BYTES / 1024 / 1024 / 1024))
+    fi
+fi
+if [[ -n "$MEM_GB" ]]; then
     if [[ "$MEM_GB" -lt 32 ]]; then
         warn "System RAM: ${MEM_GB} GB (32+ GB recommended for Track A; ok for Track B)"
     else
@@ -411,11 +445,22 @@ if [[ "$TRACK" == "A" ]]; then
     fi
 fi
 
-info "Installing requirements.txt (this takes several minutes)..."
-if ! "$TB_VENV/bin/pip" install -r "$TB_INSTALL_DIR/requirements.txt" >> "$TB_INSTALL_LOG" 2>&1; then
-    die "pip-install" "requirements.txt install failed." "Check $TB_INSTALL_LOG for the pip output."
+# TB-US-130: on macOS, filter CUDA-only deps (bitsandbytes) that have no
+# Apple Silicon wheel. requirements.txt stays OS-neutral; filtering here
+# keeps platform logic in install.sh.
+REQ_FILE="$TB_INSTALL_DIR/requirements.txt"
+if [[ "$TB_OS" == "Darwin" ]]; then
+    REQ_FILE_MAC="$TB_INSTALL_DIR/.requirements-mac.txt"
+    info "macOS: filtering CUDA-only deps from requirements.txt..."
+    grep -v -E "^(bitsandbytes)" "$TB_INSTALL_DIR/requirements.txt" > "$REQ_FILE_MAC"
+    REQ_FILE="$REQ_FILE_MAC"
 fi
-ok "requirements.txt installed"
+
+info "Installing Python dependencies (this takes several minutes)..."
+if ! "$TB_VENV/bin/pip" install -r "$REQ_FILE" >> "$TB_INSTALL_LOG" 2>&1; then
+    die "pip-install" "requirements install failed." "Check $TB_INSTALL_LOG for the pip output."
+fi
+ok "Python dependencies installed"
 
 # ---------------------------------------------------------------------
 # Step 5 — Env file

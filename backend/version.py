@@ -17,9 +17,9 @@ Pre-launch scheme (current):
   starts fresh here.
 """
 
-__version__ = "0.0.1"
-__version_info__ = (0, 0, 1)
-__build_date__ = "2026-12-13"
+__version__ = "0.0.2"
+__version_info__ = (0, 0, 2)
+__build_date__ = "2026-12-17"
 __description__ = "Pre-launch baseline for the TB-US-109..121 test cycle."
 
 # TB-US-123: single source of truth for the project copyright
