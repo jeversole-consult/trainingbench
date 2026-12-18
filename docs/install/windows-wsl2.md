@@ -2,8 +2,8 @@
 
 This is a **prep guide for Windows users**. It walks through getting
 a WSL2 Ubuntu environment ready to run TrainingBench. Once you have
-the WSL2 shell sitting in a project directory, the main
-[INSTALL.md](../../INSTALL.md) walkthrough takes over — WSL2 Ubuntu is
+the WSL2 shell sitting in a project directory, the
+[Ubuntu walkthrough](linux-ubuntu.md) takes over — WSL2 Ubuntu is
 just Ubuntu from TrainingBench's perspective.
 
 ---
@@ -98,10 +98,10 @@ continuing. Microsoft's docs cover the common fixes.
 
 ---
 
-## Step 4: Continue with INSTALL.md
+## Step 4: Continue with the Ubuntu walkthrough
 
 Everything from here is identical to a native Linux install. Open
-[INSTALL.md](../../INSTALL.md) and follow Steps 1 through 7:
+[linux-ubuntu.md](linux-ubuntu.md) and follow Steps 1 through 7:
 
 - **Step 1**: Install system binaries (`sudo apt install …`)
 - **Step 2**: Install Ollama + pull the base model
@@ -113,7 +113,7 @@ Everything from here is identical to a native Linux install. Open
 
 ---
 
-## WSL2-specific notes while following INSTALL.md
+## WSL2-specific notes while following the Ubuntu walkthrough
 
 - **`--host 127.0.0.1` is the recommended bind.** Modern WSL2
   (Windows 11 with mirrored-mode networking) shares localhost
@@ -137,9 +137,10 @@ Everything from here is identical to a native Linux install. Open
   If you only plan to run inference (Track B, Ollama-backed), no
   GPU passthrough is needed.
 
-- **Two terminals is normal.** INSTALL.md Step 6 starts a long-
-  running uvicorn process. Open a second WSL2 shell for any other
-  commands. Don't `Ctrl-C` the server unless you want to stop it.
+- **Two terminals is normal.** Step 6 of the walkthrough starts a
+  long-running uvicorn process. Open a second WSL2 shell for any
+  other commands. Don't `Ctrl-C` the server unless you want to
+  stop it.
 
 ---
 
@@ -154,5 +155,5 @@ Most WSL2-specific issues fall into three buckets:
 | `wsl` command not recognized on Windows | WSL feature not enabled | Rerun `wsl --install` from an admin PowerShell |
 | Ubuntu shell closes immediately on first launch | Distro install incomplete | `wsl --unregister Ubuntu-24.04` then `wsl --install -d Ubuntu-24.04` |
 
-Everything else is Linux-generic — see INSTALL.md's own
-troubleshooting table.
+Everything else is Linux-generic — see the Ubuntu walkthrough's
+own troubleshooting table.
