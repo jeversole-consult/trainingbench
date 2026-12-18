@@ -2,9 +2,28 @@
 
 **Status**: Completed
 **Created**: 2026-12-15
-**Completed**: 2026-12-15
+**Completed**: 2026-12-15 (initial); 2026-12-18 (removal amendment)
 **Author**: Jesse Eversole
 **Commit hash(es)**: (filled on commit)
+
+## Amendment (2026-12-18): doc removed
+
+The doc shipped by this story was deleted per **TB-US-132**.
+Reason: the Fedora/RHEL, Arch, and openSUSE sections were
+authored from package-registry lookups, not empirical installs.
+The operator flagged shipping unverified content during Linux
+Track A dress-rehearsal prep.
+
+What remained of the Linux coverage after removal:
+- Ubuntu 24.04 — INSTALL.md (primary walkthrough)
+- Debian — same INSTALL.md (identical package names + apt syntax)
+- Fedora / Arch / openSUSE — not yet validated; a Supported-
+  environment note in INSTALL.md names the status honestly.
+
+This story (TB-US-129) stays Completed per "stories are
+permanent." The amendment records that the output was later
+walked back. Future distro-specific validation would be new
+stories, not a revival of this one.
 
 ## Resolution
 

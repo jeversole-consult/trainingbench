@@ -63,10 +63,9 @@ to see the raw output.
 This install path is documented and intended for:
 
 - **OS**: Linux. This walkthrough is written against Ubuntu 24.04
-  LTS (`apt`-based). Other Linux distros (Fedora, Arch, openSUSE,
-  non-Ubuntu Debian): see
-  [docs/install/linux.md](docs/install/linux.md) for Step 1
-  distro-equivalent commands, then return here at Step 2.
+  LTS (`apt`-based). Debian is near-identical for the package
+  names used in Step 1 and follows the same walkthrough. Other
+  Linux distros (Fedora, Arch, openSUSE) are not yet validated.
   **Windows users**: install Ubuntu via WSL2 first — see
   [docs/install/windows-wsl2.md](docs/install/windows-wsl2.md)
   for the WSL2-specific prep, then return here.
