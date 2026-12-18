@@ -81,22 +81,29 @@ complete copy of all of this.
 
 ### Global to your user (`$HOME/...`)
 
-- **Ollama models** at `~/.ollama/models/`. `llama3.1:8b` is
-  ~5 GB. Shared across every TB install under your user — `ollama
-  pull llama3.1:8b` once, use everywhere. Deleting your project
-  directory does **not** reclaim this; `ollama rm llama3.1:8b` does.
 - **HuggingFace cache** at `~/.cache/huggingface/`. The embedding
   model (`all-MiniLM-L6-v2`, ~85 MB) downloads here on first TB
   boot. Track A training downloads the base model (~16 GB for
   `Llama-3.1-8B-Instruct`) here on first training run. Shared
-  across installs; survives project-directory removal.
+  across installs under this user; survives project-directory
+  removal.
 - **pip / torch caches** at `~/.cache/pip/` and `~/.cache/torch/`.
   Saves bandwidth on subsequent installs.
+- **Ollama models on Mac** at `~/.ollama/models/` — `brew install
+  ollama` runs the service as a launchd user agent under your
+  account, so models are per-user. (See "Global to the machine"
+  for the Linux story.)
 
 ### Global to the machine (system-wide)
 
-- **Ollama binary** + background service: `/usr/local/bin/ollama`
-  plus a systemd unit on Linux, a launchd plist on Mac.
+- **Ollama binary** at `/usr/local/bin/ollama` (Linux) or
+  `/opt/homebrew/bin/ollama` (Mac). Background service: a
+  systemd unit on Linux (running as the `ollama` system user),
+  a launchd agent on Mac.
+- **Ollama models on Linux** at `/usr/share/ollama/.ollama/models/`,
+  owned by the `ollama` system user. Shared across ALL users
+  on the box, not just TB installs under one user. `ollama pull
+  llama3.1:8b` writes here; `ollama rm llama3.1:8b` reclaims.
 - **apt- / brew-installed packages** (tesseract, poppler, git,
   zstd, etc.).
 - **NVIDIA driver + CUDA runtime** (Track A only).
@@ -108,10 +115,10 @@ complete copy of all of this.
   re-download of the Ollama model, the HF embedding model, or
   (for Track A) the base model.
 - **Deleting the project directory does not reclaim model
-  caches.** If you want a truly clean uninstall, manually
-  remove `~/.ollama/models/*` and the relevant entries in
-  `~/.cache/huggingface/`. Otherwise those caches persist for
-  future installs.
+  caches.** For a truly clean uninstall: `ollama rm
+  llama3.1:8b` (works on either platform), then manually clear
+  the relevant entries in `~/.cache/huggingface/`. Otherwise
+  those caches persist for future installs.
 - **On headless GPU servers**, the Track A base-model download
   (~16 GB) lives in `~/.cache/huggingface/` — plan disk for your
   user's `$HOME` partition, not just the project partition.

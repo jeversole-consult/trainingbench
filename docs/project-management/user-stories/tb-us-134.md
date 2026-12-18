@@ -2,9 +2,54 @@
 
 **Status**: Completed
 **Created**: 2026-12-18
-**Completed**: 2026-12-18
+**Completed**: 2026-12-18 (initial); 2026-12-18 (Linux Ollama location correction)
 **Author**: Jesse Eversole
 **Commit hash(es)**: (filled on commit)
+
+## Amendment (2026-12-18): Linux Ollama is system-wide, not user-scoped
+
+Initial doc put Ollama models under `~/.ollama/models/` for all
+platforms, framed as "global to your user." Operator cross-
+checked against the actual homelabAI setup:
+
+- Binary: `/usr/local/bin/ollama` (system path)
+- Service: `/etc/systemd/system/ollama.service`, enabled,
+  running as the `ollama` system user
+- Models: `/usr/share/ollama/.ollama/models/`, owned by
+  `ollama:ollama`
+- `~/.ollama/models/` under the operator's user doesn't exist
+
+The standard Linux installer (`curl -fsSL
+https://ollama.com/install.sh | sh`) always produces this
+system-wide layout. The Mac installer (`brew install ollama` +
+`brew services start ollama`) produces user-scoped models
+because brew services run under a launchd user agent. So:
+
+- **Linux standard installer** → Ollama is global to the OS;
+  models shared across ALL users.
+- **Mac Homebrew installer** → Ollama is user-scoped; models
+  shared across TB installs for that user.
+
+INSTALL.md's "Install footprint" section rewritten to split
+these cases:
+- "Global to your user" bucket now mentions Mac Ollama models
+  with a pointer to the Linux case below.
+- "Global to the machine" bucket now includes Linux Ollama
+  models at `/usr/share/ollama/.ollama/models/` and the
+  running-user story (`ollama` system user).
+- "Implications" cleanup command updated to `ollama rm
+  llama3.1:8b` (works on either platform) rather than
+  path-specific removal.
+
+### Why this matters
+
+The partition shape — three buckets (local, user, machine) —
+stays the same. But where Ollama sits in that partition flips
+by platform. Readers on Linux following the initial doc might
+have expected a per-user Ollama they could nuke by removing
+their home directory; actual uninstall needs the system-level
+`/usr/share/ollama/` path (or the platform-neutral `ollama rm`
+command).
 
 **Source**: Operator question 2026-12-18 while preparing the
 Linux Track A install:
