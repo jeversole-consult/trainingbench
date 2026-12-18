@@ -17,6 +17,18 @@ install and are tracked as separate stories.
 
 ---
 
+## What to expect
+
+**The entire install runs in the CLI.** No GUI wizard. You'll
+work in a terminal from start to finish. The TrainingBench web
+UI only comes alive after Step 6 (Start the backend) — at that
+point you open a browser to `http://localhost:8005` and log in.
+If you're on a headless server, you'll either run a local
+browser on the server's console, tunnel the port over SSH, or
+expose the service through your own reverse proxy.
+
+---
+
 ## Two install paths
 
 **Recommended: `./install.sh`** — a guided walkthrough that handles
