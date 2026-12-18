@@ -54,6 +54,73 @@ automatically (with a prereq-check that fires at the top). Your
 platform's walkthrough covers Steps 1-3 for your OS, then hands
 off to `./install.sh` or walks the shared steps manually.
 
+## Install footprint: local vs shared
+
+TrainingBench's install splits across three layers. What grows
+inside the project directory, what sits in your user caches,
+and what's system-wide. Important for disk planning, multi-
+install scenarios, and knowing what a clean uninstall actually
+reclaims.
+
+### Local to the project (inside your `tb-*/` directory)
+
+- `venv/` — Python virtualenv, ~5-10 GB once pip installs
+  complete.
+- `.env` — your configuration.
+- `users.db`, `sessions.db`, `trainingbench.db` — SQLite
+  databases.
+- `backend/db/.secrets` — auto-generated SECRET_KEY /
+  PASSWORD_SALT, chmod 600.
+- `logs/` — install logs, query logs, audit logs.
+- `rag-seeds/`, `training-sets/` — bundled seed content (ships
+  with the repo).
+- Per-agent vector stores, trained PEFT adapter files (Track A).
+
+A second TB project directory on the same machine gets its own
+complete copy of all of this.
+
+### Global to your user (`$HOME/...`)
+
+- **Ollama models** at `~/.ollama/models/`. `llama3.1:8b` is
+  ~5 GB. Shared across every TB install under your user — `ollama
+  pull llama3.1:8b` once, use everywhere. Deleting your project
+  directory does **not** reclaim this; `ollama rm llama3.1:8b` does.
+- **HuggingFace cache** at `~/.cache/huggingface/`. The embedding
+  model (`all-MiniLM-L6-v2`, ~85 MB) downloads here on first TB
+  boot. Track A training downloads the base model (~16 GB for
+  `Llama-3.1-8B-Instruct`) here on first training run. Shared
+  across installs; survives project-directory removal.
+- **pip / torch caches** at `~/.cache/pip/` and `~/.cache/torch/`.
+  Saves bandwidth on subsequent installs.
+
+### Global to the machine (system-wide)
+
+- **Ollama binary** + background service: `/usr/local/bin/ollama`
+  plus a systemd unit on Linux, a launchd plist on Mac.
+- **apt- / brew-installed packages** (tesseract, poppler, git,
+  zstd, etc.).
+- **NVIDIA driver + CUDA runtime** (Track A only).
+
+### Implications worth knowing up front
+
+- **A second TB install re-uses what's already cached.** Second
+  install = full fresh `venv/` + databases + logs, but no
+  re-download of the Ollama model, the HF embedding model, or
+  (for Track A) the base model.
+- **Deleting the project directory does not reclaim model
+  caches.** If you want a truly clean uninstall, manually
+  remove `~/.ollama/models/*` and the relevant entries in
+  `~/.cache/huggingface/`. Otherwise those caches persist for
+  future installs.
+- **On headless GPU servers**, the Track A base-model download
+  (~16 GB) lives in `~/.cache/huggingface/` — plan disk for your
+  user's `$HOME` partition, not just the project partition.
+
+For platform-specific paths (`/opt/homebrew/` on Apple Silicon
+vs `/usr/local/` on Intel Macs, or Windows-WSL2 `~/.cache/`
+locations), see your platform walkthrough's
+install-footprint section.
+
 ## Headless-server access
 
 If you're installing on a server without a desktop environment
