@@ -123,10 +123,14 @@ complete copy of all of this.
   (~16 GB) lives in `~/.cache/huggingface/` — plan disk for your
   user's `$HOME` partition, not just the project partition.
 
-For platform-specific paths (`/opt/homebrew/` on Apple Silicon
-vs `/usr/local/` on Intel Macs, or Windows-WSL2 `~/.cache/`
-locations), see your platform walkthrough's
-install-footprint section.
+### Detailed map
+
+For the full component-by-component reference — every
+binary, cache, database, and config file, with Linux and
+Mac paths side-by-side — see
+[docs/install/footprint-map.md](docs/install/footprint-map.md).
+It's a lookup table; scan it when you need to know "where
+does X live on platform Y?" without re-reading prose.
 
 ## Headless-server access
 
